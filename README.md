@@ -1,11 +1,11 @@
 # Egor Galtsev
 
-### Full-Stack TypeScript Engineer · AI Automation & Product Systems
+### Full-Stack TypeScript Engineer · CRM & AI Workflow Automation
 
-I design and ship reliable web applications, REST APIs, and practical AI/workflow automations — taking features from PostgreSQL schema and NestJS backend modules to Next.js/React interfaces, automated tests, and Docker deployments.
+I build production web applications, REST APIs, Telegram bots and AI/workflow integrations, taking features from PostgreSQL schemas and Node.js/NestJS services to React/Next.js interfaces, automated Playwright checks and Docker deployments.
 
-**Contact & Availability:**  
-📩 Email: `egor.ga1ltsev@gmail.com` · 💬 Telegram: [@egorGaltsev](https://t.me/egorGaltsev) · 🌍 Remote (UTC+2) · 🗣️ Russian (Native), English (B2)
+**Contact & Availability:**
+Email: `egor.ga1ltsev@gmail.com` · Telegram: [@egorGaltsev](https://t.me/egorGaltsev) · Remote (UTC+2) · Russian (Native), English (B2)
 
 ---
 
@@ -20,9 +20,11 @@ I design and ship reliable web applications, REST APIs, and practical AI/workflo
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+![Dify](https://img.shields.io/badge/Dify-194C3F?style=flat-square)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
-![n8n & Dify](https://img.shields.io/badge/n8n%20%26%20Dify-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
 ---
 
@@ -30,24 +32,22 @@ I design and ship reliable web applications, REST APIs, and practical AI/workflo
 
 | Project | Highlights & Engineering Scope | Stack |
 | --- | --- | --- |
-| [**EventFlow**](https://github.com/galtsevEgor/EventFlow) | Flagship multi-service event ticketing platform: atomic seat reservations, payment flows, QR ticket verification, async RabbitMQ messaging, operator recovery, and observability | TypeScript, Next.js, React, NestJS, PostgreSQL, RabbitMQ, Docker |
-| [**crm-system-test**](https://github.com/galtsevEgor/crm-system-test) | B2B CRM analytics & task management dashboard with status charts, designer workload views, comments, EN/RU localization, and theme switching | React, TypeScript, Redux Toolkit, Material UI, Recharts |
-| [**university-jornal**](https://github.com/galtsevEgor/university-jornal) | Role-based academic scheduling backend: groups, subjects, alternating-week schedules, session auth, and RBAC permission guards | NestJS, TypeScript, Prisma, PostgreSQL, Redis |
-| [**autocompete-task**](https://github.com/galtsevEgor/autocompete-task) ([Live Demo](https://autocompete-task.vercel.app)) | Interactive frontend search & autocomplete application deployed on Vercel with responsive UI states | TypeScript, React, Vercel |
-| [**fragment**](https://github.com/galtsevEgor/fragment) | Modular TypeScript web prototype demonstrating structured client-side state and UI flows | TypeScript, React |
+| [**crm-n8n-demo**](https://github.com/galtsevEgor/crm-n8n-demo) | Local CRM + n8n + Telegram lead routing stand: phone normalization across Site & Telegram (`?start=`), idempotent deal creation (`UNIQUE(submissionId)`), deduplicated manager alerts, SQLite outbox queue on 503 outages, reconciliation and 7-step E2E check | n8n, Node.js, SQLite, Telegram API, Docker Compose |
+| [**dify-estimate-rag-demo**](https://github.com/galtsevEgor/dify-estimate-rag-demo) | Local Dify 1.20 + Ollama RAG demo over synthetic construction estimate CSVs: 1 row per chunk, hybrid search (`bge-m3` + Qdrant), constrained `qwen2.5:1.5b` selection with deterministic Python validation, 5/5 automated eval and honest abstention | Dify, Ollama, Qdrant, Python, Docker |
+| [**EventFlow**](https://github.com/galtsevEgor/EventFlow) | Open-source event ticketing platform: interactive hall seat map, 10-minute transactional PostgreSQL holds, idempotent test checkout, digital QR passes, RabbitMQ event flow and operator dashboard | TypeScript, Next.js, React, NestJS, PostgreSQL, RabbitMQ, Docker |
+| [**crm-system-test**](https://github.com/galtsevEgor/crm-system-test) | B2B CRM task and workload analytics dashboard with weekly financial/task charts, status distribution, comments, EN/RU localization and light/dark themes | React, TypeScript, Redux Toolkit, Material UI, Recharts |
+| [**university-jornal**](https://github.com/galtsevEgor/university-jornal) | Role-based academic scheduling REST API: student groups, subjects, alternating even/odd week timetables, Redis-backed sessions and RBAC guards | NestJS, TypeScript, Prisma, PostgreSQL, Redis |
 
 ---
 
-## Commercial & Project Track Record (NDA-Safe)
+## Commercial Experience (NDA-Safe, ~2.5 years)
 
-- **Multi-Tenant B2B SaaS (~2.5+ years):** Progressed from frontend delivery to full-stack module ownership across orders, payments, RBAC, and admin consoles in a 7-person product/outsourcing team.
-- **Database & API Performance:** Profiled slow endpoints with `EXPLAIN ANALYZE`, added targeted indexes, eliminated N+1 queries, and implemented server-side pagination — reducing API latency from **~4s down to 300–400ms**.
-- **Payments & Reliability:** Built atomic balance/order updates in PostgreSQL, verified incoming webhook signatures, enforced idempotent deduplication, and reconciled timeout states with payment providers.
-- **Quality & DevOps:** Wrote unit, integration, and Playwright/API e2e tests; maintained Docker/Docker Compose, Nginx/SSL configs, and GitLab CI / GitHub Actions pipelines.
-- **AI Automation, Bots & Data Pipelines:** Built hybrid RAG search assistants (Dify + Ollama over structured CSV knowledge bases), n8n/Make CRM integrations, Telegram Bots & Mini Apps, and automated Excel/Google Sheets reporting workflows.
+- **Full-Stack Developer, B2B SaaS Team (NDA, 02.2025 - 12.2026):** Owned the requests module across React/Next.js, Node.js and PostgreSQL; delivered an approval workflow with optimistic record-version checks and atomic transactions; removed an N+1 registry bottleneck verified with `EXPLAIN ANALYZE` and a composite index; moved CSV imports to background jobs with row-level error reports; built Python scripts for multi-sheet Excel onboarding and second-pass PostgreSQL reconciliation; added API conflict tests and two-user Playwright E2E regression coverage.
+- **Web & AI Automation Developer, Direct Client Projects (NDA, 09.2024 - 11.2026):** Built n8n CRM lead routing pipelines (phone normalization, idempotent deals, retry queues, Telegram alerts, reconciliation); built and evaluated a Telegram support assistant on Dify API (SOP chunk restructuring, anonymized operator eval set + Python eval runner, timeout `conversation_id` fix); shipped a Telegram dispatcher bot and PostgreSQL-backed booking Mini App; implemented GA4 Measurement Protocol and Yandex.Metrica offline conversion tracking; managed Ubuntu VPS deployments with Docker Compose, Nginx/TLS, GitHub Actions and off-host PostgreSQL backups.
+- **Frontend Developer, Web Studio (06.2024 - 01.2025):** Built e-commerce catalog filters synced to URL query state, fixed slow-network stale-response race conditions via request cancellation, and ran technical SEO migrations with automated `301` redirect verification.
 
 ---
 
 ## Open to Work
 
-Available for remote **contract/full-time TypeScript roles** and **fast-turnaround project tasks** (Full-Stack web features, API integrations, Telegram bots, QA automation, AI workflows, and data pipelines). Reach out directly via [Telegram (@egorGaltsev)](https://t.me/egorGaltsev) or `egor.ga1ltsev@gmail.com`.
+Available for remote full-time/contract TypeScript engineering roles and focused automation or web delivery tasks. Reach out via [Telegram (@egorGaltsev)](https://t.me/egorGaltsev) or `egor.ga1ltsev@gmail.com`.
