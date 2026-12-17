@@ -438,8 +438,8 @@ const projects = [
         "Public registration creates students only. Teachers may edit their own lessons. Group responses omit password hashes and student emails."
       ],
       [
-        "HTTP-тесты используют приложение NestJS с подменой Prisma и сессиями в памяти. PostgreSQL и Redis проверяются отдельно при развёртывании.",
-        "HTTP tests run NestJS with a Prisma test double and in-memory sessions. Live PostgreSQL and Redis require a separate deployment check."
+        "Права преподавателя проверены с подменой Prisma. Отдельный тест в CI запускает PostgreSQL и Redis. Сессия сохраняется после перезапуска API и отзывается при выходе.",
+        "Teacher access tests use a Prisma test double. A separate CI test with PostgreSQL and Redis verifies that sessions survive API restart and end on logout."
       ]
     ],
     "links": [
@@ -449,6 +449,10 @@ const projects = [
           "Repository"
         ],
         "href": "https://github.com/galtsevEgor/university-jornal"
+      },
+      {
+        "label": ["Тест PostgreSQL и Redis", "PostgreSQL and Redis test"],
+        "href": "https://github.com/galtsevEgor/university-jornal/blob/main/test/session.integration.mjs"
       }
     ],
     "metric": [

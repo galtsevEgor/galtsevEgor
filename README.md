@@ -19,7 +19,7 @@ Unzip the demos and open `docs/index.html`. Try a CSV import twice or filter the
 - [Excel / CSV reconciliation](https://github.com/galtsevEgor/excel-crm-reconcile-demo) · A [synthetic 50,000-row run](https://github.com/galtsevEgor/excel-crm-reconcile-demo/blob/main/benchmark.py) accepted 45,000 records, flagged 5,000 and inserted zero on replay.
 - [Dify estimate search](https://github.com/galtsevEgor/dify-estimate-rag-demo) · [Check five saved answers](https://github.com/galtsevEgor/dify-estimate-rag-demo/blob/main/evaluate.py) against source rows. The separate 50-question suite requires a running Dify instance.
 - [React CRM dashboard](https://github.com/galtsevEgor/crm-system-test) · [Filter tests](https://github.com/galtsevEgor/crm-system-test/blob/master/src/utils/taskFilters.test.ts) verify that URL parameters, charts, totals and task lists use the same selection.
-- [Scheduling API](https://github.com/galtsevEgor/university-jornal) · [NestJS HTTP tests](https://github.com/galtsevEgor/university-jornal/blob/main/src/schedule/schedule-access.spec.ts) cover teacher ownership and student registration with a Prisma test double.
+- [Scheduling API](https://github.com/galtsevEgor/university-jornal) · [NestJS HTTP tests](https://github.com/galtsevEgor/university-jornal/blob/main/src/schedule/schedule-access.spec.ts) cover teacher ownership and student registration with a Prisma test double. A [separate test](https://github.com/galtsevEgor/university-jornal/blob/main/test/session.integration.mjs) verifies session recovery and logout against PostgreSQL and Redis.
 
 These repositories use demonstration data. The n8n checks run the workflow engine in Docker with simulated CRM and Telegram endpoints. The booking tests simulate Bot API responses.
 
