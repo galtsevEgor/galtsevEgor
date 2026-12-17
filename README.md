@@ -11,8 +11,8 @@ Unzip the demos and open `docs/index.html`. Try a CSV import twice or filter the
 | Project | What happens when something goes wrong? | Evidence |
 | --- | --- | --- |
 | [EventFlow](https://github.com/galtsevEgor/EventFlow) · NestJS, Next.js, PostgreSQL | Two service instances receive 100 requests for the last seat. Only one reservation should succeed. | [Concurrency test](https://github.com/galtsevEgor/EventFlow/blob/main/tests/booking/concurrency.integration.mjs) · [Offline check-in](https://github.com/galtsevEgor/EventFlow/blob/main/tests/tickets/offline.integration.mjs) |
-| [CRM + n8n](https://github.com/galtsevEgor/crm-n8n-demo) · Node.js, SQLite, Docker | A deal is saved, then the notification fails. A separate retry queue can recover the alert while the CRM is offline. | [Restart tests](https://github.com/galtsevEgor/crm-n8n-demo/blob/main/test-reliability.mjs) · [Workflow](https://github.com/galtsevEgor/crm-n8n-demo/blob/main/workflow.json) |
-| [Telegram Booking](https://github.com/galtsevEgor/telegram-booking-miniapp-demo) · Mini Apps, SQLite | The server validates the signed identity and rejects attempts to change another user's reservation. Reminder delivery handles rate limits and expired worker leases. | [Access tests](https://github.com/galtsevEgor/telegram-booking-miniapp-demo/blob/main/test/telegram-boundary.test.mjs) · [Bot tests](https://github.com/galtsevEgor/telegram-booking-miniapp-demo/blob/main/test/telegram-bot.test.mjs) |
+| [CRM + n8n](https://github.com/galtsevEgor/crm-n8n-demo) · Node.js, SQLite, Docker | A deal is saved, then the notification fails. A separate retry queue can recover the alert while the CRM is offline. | [SQLite recovery test](https://github.com/galtsevEgor/crm-n8n-demo/blob/main/test-reliability.mjs#L289-L327) · [n8n in Docker](https://github.com/galtsevEgor/crm-n8n-demo/blob/main/.github/workflows/ci.yml#L38-L80) |
+| [Telegram Booking](https://github.com/galtsevEgor/telegram-booking-miniapp-demo) · Mini Apps, SQLite | The server validates the signed identity and rejects attempts to change another user's reservation. Tests simulate a rate limit and an expired reminder lease for a single worker. | [Access tests](https://github.com/galtsevEgor/telegram-booking-miniapp-demo/blob/main/test/telegram-boundary.test.mjs) · [Bot tests](https://github.com/galtsevEgor/telegram-booking-miniapp-demo/blob/main/test/telegram-bot.test.mjs) |
 
 ## Data, frontend and APIs
 
@@ -21,7 +21,7 @@ Unzip the demos and open `docs/index.html`. Try a CSV import twice or filter the
 - [React CRM dashboard](https://github.com/galtsevEgor/crm-system-test) · [Filter tests](https://github.com/galtsevEgor/crm-system-test/blob/master/src/utils/taskFilters.test.ts) verify that URL parameters, charts, totals and task lists use the same selection.
 - [Scheduling API](https://github.com/galtsevEgor/university-jornal) · [NestJS HTTP tests](https://github.com/galtsevEgor/university-jornal/blob/main/src/schedule/schedule-access.spec.ts) cover teacher ownership and student registration with a Prisma test double. A [separate test](https://github.com/galtsevEgor/university-jornal/blob/main/test/session.integration.mjs) verifies session recovery and logout against PostgreSQL and Redis.
 
-These repositories use demonstration data. The n8n checks run the workflow engine in Docker with simulated CRM and Telegram endpoints. The booking tests simulate Bot API responses.
+These repositories use demonstration data. The local recovery test runs a JavaScript workflow harness and seeds interrupted states in SQLite. A separate CI job runs n8n in Docker with simulated CRM and Telegram endpoints. The booking tests simulate Bot API responses.
 
 ## One-page project selections
 

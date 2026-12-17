@@ -8,8 +8,8 @@ const projects = [
       "EventFlow · Ticketing and admission"
     ],
     "description": [
-      "Что произойдёт, если два сервиса одновременно продадут последнее место? Бронь фиксирует PostgreSQL. Проверка билета учитывает повторное сканирование и работу без сети.",
-      "What happens when two services try to sell the last seat? PostgreSQL decides which reservation succeeds. Admission handles repeated scans and offline operation."
+      "Два экземпляра сервиса бронируют одно и то же место. PostgreSQL фиксирует только одну бронь. Проверка билета учитывает повторное сканирование и работу без сети.",
+      "Two instances of the booking service compete for the last seat. PostgreSQL commits one reservation. Admission handles repeated scans and offline operation."
     ],
     "stack": [
       "Next.js",
@@ -113,12 +113,12 @@ const projects = [
     ],
     "notes": [
       [
-        "Основной сценарий связывает заявки по телефону и отличает повтор вебхука от новой заявки. В тесте останавливается процесс между созданием сделки и уведомлением.",
-        "Phone normalization connects web and chat submissions. A submission ID distinguishes a repeated webhook from a new request. The test interrupts the worker between the deal and its alert."
+        "Тест моделирует сбой в SQLite. Сделка записана, уведомления нет. После перезапуска очередь восстанавливает пропущенное уведомление.",
+        "The test simulates an interrupted delivery in SQLite. The deal exists but its alert is missing. The queue recovers the alert on restart."
       ],
       [
-        "В CI запускается n8n в Docker. CRM и Telegram заменены локальными API с управляемыми сбоями. Гарантия от повторов относится к этому стенду.",
-        "CI runs n8n in Docker. Local CRM and Telegram endpoints simulate failures. The duplicate prevention guarantee applies to this test system."
+        "Локальный тест исполняет схему на JavaScript. Отдельная проверка в CI запускает n8n в Docker с имитацией CRM и Telegram. Защита от дублей проверена на этом стенде.",
+        "A JavaScript harness runs the workflow locally. A separate CI job runs n8n in Docker with simulated CRM and Telegram APIs. Duplicate prevention was verified in this setup."
       ]
     ],
     "links": [
@@ -128,6 +128,10 @@ const projects = [
           "Repository"
         ],
         "href": "https://github.com/galtsevEgor/crm-n8n-demo"
+      },
+      {
+        "label": ["n8n в Docker", "n8n in Docker"],
+        "href": "https://github.com/galtsevEgor/crm-n8n-demo/blob/main/.github/workflows/ci.yml"
       }
     ],
     "metric": [
@@ -199,6 +203,10 @@ const projects = [
           "Repository"
         ],
         "href": "https://github.com/galtsevEgor/telegram-booking-miniapp-demo"
+      },
+      {
+        "label": ["Тесты бота", "Bot tests"],
+        "href": "https://github.com/galtsevEgor/telegram-booking-miniapp-demo/blob/main/test/telegram-bot.test.mjs"
       }
     ],
     "metric": [

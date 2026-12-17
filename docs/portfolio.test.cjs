@@ -45,3 +45,12 @@ test('all local entry points resolve without installing dependencies', () => {
   }
   for (const file of ['index.html', 'app.css', 'app.js', 'licenses.txt']) asset('assets/dashboard/' + file);
 });
+test('delivery claims link to the separate Docker workflow and bot tests', () => {
+  for (const [id, path] of [['crm-n8n', '.github/workflows/ci.yml'], ['telegram-booking', 'test/telegram-bot.test.mjs']]) {
+    const { links } = projects.find(project => project.id === id);
+    const evidence = links.find(item => item.href === links[0].href + '/blob/main/' + path);
+    assert.ok(evidence, path);
+    assert.equal(evidence.label.length, 2);
+    assert.ok(evidence.label.every(label => label.trim()));
+  }
+});
