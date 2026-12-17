@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132536">
+  <meta name="description" content="IT-портфолио Егора Гальцева: веб-разработка, Telegram-боты, n8n/CRM-интеграции, Dify RAG и автоматизация Excel/CSV на Python.">
+  <title>Егор Гальцев · IT-портфолио</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='7' fill='%23beed98'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='800' fill='%230e1e2c'%3EEG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="cases.js"></script>
+  <script defer src="scenarios.js"></script>
+  <script defer src="csv-lab.js"></script>
+  <script defer src="portfolio.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#work" data-copy="skip">Перейти к проектам</a>
+  <div class="intro" id="top">
+    <header class="site-header shell">
+      <a class="wordmark" href="#top"><span class="monogram" aria-hidden="true">EG.</span><span data-copy="name">Егор Гальцев</span></a>
+      <nav class="main-nav" aria-label="Навигация" data-label="navLabel">
+        <a href="#work" data-copy="work">Проекты</a>
+        <a href="#expertise" data-copy="expertise">Направления</a>
+        <a href="#contact" data-copy="contact">Контакты</a>
+      </nav>
+      <div class="languages" role="group" aria-label="Язык" data-label="languageLabel">
+        <button type="button" data-language="ru" aria-pressed="true" lang="ru">RU</button>
+        <button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </header>
+
+    <section class="hero shell" aria-labelledby="name-heading">
+      <div class="hero-copy">
+        <p class="eyebrow" data-copy="heroEyebrow">Full-stack TypeScript · автоматизация</p>
+        <h1 id="name-heading"><span data-copy="firstName">Егор</span><span><span data-copy="lastName">Гальцев</span><span class="accent">.</span></span></h1>
+        <p class="hero-description" data-copy="heroDescription">Создаю сервисы для бронирования, работы с заявками и обработки данных. В проектах показываю, как система ведёт себя при одновременных запросах, повторах и сбоях.</p>
+        <div class="actions">
+          <a class="button button-accent" href="#work" data-copy="viewWork">Смотреть проекты</a>
+          <a class="button button-dark" id="hero-pdf" href="assets/downloads/Egor-Galtsev-IT-Portfolio-RU.pdf" data-copy="pdfPortfolio">Портфолио в PDF</a>
+        </div>
+      </div>
+      <button class="hero-preview" type="button" data-case="eventflow" aria-label="Открыть кейс EventFlow" data-label="heroPreviewLabel">
+        <span class="hero-frame">
+          <span class="hero-window"><span class="window-dots" aria-hidden="true"></span><span>EventFlow</span><span class="window-domain" data-copy="projectPreview">Открыть кейс ↗</span></span>
+          <img src="assets/cases/eventflow-seatmap.webp" alt="Схема зала EventFlow с выбором мест и временной бронью" data-alt="eventAlt" width="1440" height="900" fetchpriority="high">
+        </span>
+        <span class="hero-caption"><span>EventFlow</span><span data-copy="eventCaption">Бронирование мест и QR-билеты</span></span>
+      </button>
+    </section>
+
+    <div class="hero-footer shell">
+      <p data-copy="experience">7 открытых проектов</p>
+      <p data-copy="location">Удалённая работа</p>
+      <a href="https://github.com/galtsevEgor" target="_blank" rel="noopener noreferrer">GitHub / galtsevEgor</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="work-section shell" id="work" aria-labelledby="work-heading">
+      <div class="section-heading">
+        <h2 id="work-heading" data-copy="selectedWork">Избранные проекты</h2>
+        <p data-copy="workDescription">Выберите направление или откройте проект. В каждом кейсе есть сценарий проверки, исходный код и ограничения демо.</p>
+      </div>
+      <label class="focus-control"><span data-copy="focus">Подборка для роли</span><select id="focus"></select></label>
+      <div class="filters" id="filters" role="group" aria-label="Фильтр проектов" data-label="filterLabel"></div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <div id="cases" class="case-grid"></div>
+      <noscript>
+        <p>Включите JavaScript, чтобы пользоваться фильтрами и открыть галереи кейсов на этой странице.</p>
+        <p><a href="https://github.com/galtsevEgor">Проекты на GitHub</a> · <a href="assets/downloads/Egor-Galtsev-IT-Portfolio-RU.pdf">PDF-портфолио (RU)</a> · <a href="assets/downloads/Egor-Galtsev-IT-Portfolio-EN.pdf">Portfolio PDF (EN)</a></p>
+      </noscript>
+    </section>
+
+    <section class="expertise-section shell" id="expertise" aria-labelledby="expertise-heading">
+      <div class="section-heading"><h2 id="expertise-heading" data-copy="expertiseHeading">С чем могу помочь</h2></div>
+      <div id="expertise-list" class="expertise-list"></div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="shell contact-inner">
+        <div>
+          <h2 id="contact-heading" data-copy="contactHeading">Связаться со мной</h2>
+          <p data-copy="contactDescription">Открыт к удалённой работе в команде и проектным задачам. Напишите о роли, продукте и ближайшей задаче.</p>
+        </div>
+        <div class="actions contact-actions">
+          <a class="button button-accent" href="https://t.me/egorGaltsev" target="_blank" rel="noopener noreferrer" data-copy="telegram">Написать в Telegram</a>
+          <a class="button button-dark" href="mailto:egor.ga1ltsev@gmail.com" data-copy="email">Написать на почту</a>
+        </div>
+      </div>
+      <footer class="site-footer shell">
+        <a class="wordmark" href="#top"><span class="monogram" aria-hidden="true">EG.</span><span data-copy="name">Егор Гальцев</span></a>
+        <div class="footer-links">
+          <a href="https://github.com/galtsevEgor" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a id="portfolio-pdf" href="assets/downloads/Egor-Galtsev-IT-Portfolio-RU.pdf" data-copy="pdfPortfolio">Портфолио в PDF</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <form method="dialog"><button class="dialog-close" aria-label="Закрыть" data-label="close" autofocus>×</button></form>
+      <div id="detail-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>
