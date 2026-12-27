@@ -732,6 +732,7 @@
     });
 
     rootEl.append(titleEl, noteEl, labelEl, fileInput, actionsEl, statusEl, outputEl);
+    runReconcile(SAMPLE_CSV, 0);
     return rootEl;
   }
 

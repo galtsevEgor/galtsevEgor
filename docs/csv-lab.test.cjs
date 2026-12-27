@@ -172,7 +172,9 @@ test('csvLab DOM widget builds accessible controls and handles sample, import, r
     assert.ok(buttons.every((b) => b.className === 'button button-light'));
 
     const [sampleBtn, importBtn, resetBtn] = buttons;
-    assert.equal(importBtn.disabled, true);
+    assert.match(status.textContent, /Ready: 2/);
+    assert.match(output.textContent, /EXT-101/);
+    assert.equal(importBtn.disabled, false);
 
     sampleBtn.dispatch('click');
     assert.match(status.textContent, /Ready: 2/);

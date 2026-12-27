@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM упала. Заявка дошла.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 138 128'%3E%3Crect x='10' width='118' height='112' rx='26' fill='%23EF4A2F'/%3E%3Crect y='58' width='138' height='70' rx='22' fill='%23A82410'/%3E%3Crect x='22' y='52' width='94' height='52' rx='14' fill='%23EF4A2F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="audit.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a id="back" href="../../index.html"><span aria-hidden="true">←</span> <span data-text="back">Портфолио</span></a>
+    <nav aria-label="Язык и код" id="header-nav">
+      <a href="?lang=ru" lang="ru" hreflang="ru" aria-label="Русский" id="ru">RU</a>
+      <a href="?lang=en" lang="en" hreflang="en" aria-label="English" id="en">EN</a>
+      <a href="https://github.com/galtsevEgor/crm-n8n-demo" data-text="code">Код</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1><span data-text="titleStart">CRM упала.</span> <span data-text="titleEnd">Заявка дошла.</span></h1>
+    <p class="model-note" data-text="model">Упрощённая модель в браузере на вымышленных данных. В проекте очередь хранится в SQLite, а маршрут работает в n8n.</p>
+    <div class="controls">
+      <button class="switch switch-main" id="crm-switch" type="button" role="switch" aria-checked="true">
+        <span class="switch-track" aria-hidden="true"></span><span id="crm-state">CRM работает</span>
+      </button>
+      <p class="prompt" id="prompt">Выключите CRM, отправьте заявку и включите CRM снова.</p>
+      <button class="switch switch-alert" id="alert-switch" type="button" role="switch" aria-checked="true">
+        <span class="switch-track" aria-hidden="true"></span><span id="alert-state">Уведомления работают</span>
+      </button>
+      <button class="reset" id="reset" type="button" data-text="reset">Сбросить</button>
+    </div>
+    <div class="workspace">
+      <form class="panel lead-form" id="lead-form">
+        <h2 data-text="newLead">Новая заявка</h2>
+        <label for="name" data-text="name">Имя</label>
+        <input id="name" readonly>
+        <label for="service" data-text="service">Услуга</label>
+        <select id="service"></select>
+        <label for="phone" data-text="phone">Телефон контакта</label>
+        <input id="phone" readonly>
+        <button class="send" type="submit" data-text="send">Отправить заявку</button>
+        <button class="resend" id="resend" type="button" data-text="resend" disabled>Отправить ту же заявку</button>
+        <button class="another" id="another" type="button" data-text="another">Другой пример</button>
+      </form>
+      <section class="route-section" aria-labelledby="route-title">
+        <h2 id="route-title" data-text="route">Маршрут заявки</h2>
+        <div class="route-map" id="route-map">
+          <svg class="wire" aria-hidden="true" width="100%" height="100%">
+            <path id="track"></path>
+          </svg>
+          <div class="stages">
+            <div class="stop" data-text="form">Форма</div>
+            <div class="stop">n8n</div>
+            <div class="stop">CRM</div>
+            <div class="stop" data-text="manager">Уведомление</div>
+          </div>
+          <span class="failure" id="failure" hidden>503</span>
+          <span class="packet" id="packet" hidden aria-hidden="true"></span>
+        </div>
+        <div class="route-counts">
+          <span class="tag waiting" id="queue-count"></span>
+          <span class="tag waiting" id="alert-count"></span>
+          <span class="tag delivered" id="delivery-count"></span>
+        </div>
+      </section>
+      <section class="panel reconcile" aria-labelledby="audit-title">
+        <div><h2 id="audit-title">Сверка по ID</h2><p id="audit-result" role="status"></p></div>
+        <button type="button" id="audit-export">Скачать CSV</button>
+      </section>
+      <div class="results">
+        <section class="panel" aria-labelledby="deals-title">
+          <h2 id="deals-title"><span data-text="deals">Сделки в CRM</span> <span id="deal-count" class="count">0</span></h2>
+          <div id="deals"></div>
+        </section>
+        <section class="panel event-panel" aria-labelledby="events-title">
+          <h2 id="events-title" data-text="events">Журнал событий</h2>
+          <div id="events"></div>
+        </section>
+      </div>
+    </div>
+    <p class="sr-only" id="announcement" role="status" aria-atomic="true"></p>
+  </main>
+</body>
+</html>

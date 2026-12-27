@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Двое нажали. Записался один.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 138 128'%3E%3Crect x='10' width='118' height='112' rx='26' fill='%23EF4A2F'/%3E%3Crect y='58' width='138' height='70' rx='22' fill='%23A82410'/%3E%3Crect x='22' y='52' width='94' height='52' rx='14' fill='%23EF4A2F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a id="back" href="../../index.html">← Портфолио</a>
+      <div class="header-actions">
+        <a id="code" href="https://github.com/galtsevEgor/telegram-booking-miniapp-demo">Код</a>
+        <nav id="language" class="languages" aria-label="Язык">
+          <a href="?lang=ru" lang="ru" hreflang="ru" aria-current="page">RU</a>
+          <a href="?lang=en" lang="en" hreflang="en">EN</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <h1 id="title"><span>Двое нажали.</span> <span>Записался один.</span></h1>
+        <div class="hero-controls">
+          <p id="note">Упрощённая модель в браузере на вымышленных данных. В проекте то же правило держит SQLite.</p>
+          <button class="race" id="race" type="button">Запросить одно время вдвоём</button>
+          <p id="race-target" class="race-target" role="status"></p>
+        </div>
+      </section>
+      <div id="phones" class="phones"></div>
+      <section class="activity" aria-labelledby="activity-title">
+        <div class="activity-header">
+          <h2 id="activity-title">Журнал событий</h2>
+          <button class="secondary" id="reset" type="button">Сбросить</button>
+        </div>
+        <p id="empty-log">Здесь появятся результаты запросов.</p>
+        <ol id="events" aria-live="polite" aria-relevant="additions"></ol>
+      </section>
+    </main>
+  </div>
+  <template id="phone">
+    <section class="phone">
+      <div class="screen">
+        <header class="screen-header">
+          <h2 class="client"></h2>
+          <span class="screen-marker" aria-hidden="true"></span>
+        </header>
+        <label class="service-field">
+          <span class="service-label"></span>
+          <select class="services"></select>
+        </label>
+        <div class="days" role="group"></div>
+        <div class="slots" role="group"></div>
+        <div class="result" role="status" aria-atomic="true"></div>
+        <div class="alternatives" role="group" hidden></div>
+        <div class="phone-actions">
+          <button class="primary apply" type="button"></button>
+          <button class="secondary change" type="button" hidden></button>
+          <button class="secondary cancel" type="button" hidden></button>
+        </div>
+      </div>
+    </section>
+  </template>
+</body>
+</html>

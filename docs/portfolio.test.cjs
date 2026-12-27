@@ -12,9 +12,9 @@ const { projects, roles, proofUrl, walkthroughs, difyExamples } = vm.runInNewCon
 function asset(name) {
   assert.ok(!name.includes('..') && fs.statSync(path.join(__dirname, name)).size > 0, name);
 }
-test('seven projects have distinct source links, localized text and local illustrations', () => {
-  assert.equal(new Set(projects.map(p => p.id)).size, 7);
-  assert.equal(new Set(projects.map(p => p.links[0].href)).size, 7);
+test('nine projects have distinct source links, localized text and local illustrations', () => {
+  assert.equal(new Set(projects.map(p => p.id)).size, 9);
+  assert.equal(new Set(projects.map(p => p.links[0].href)).size, 9);
   for (const p of projects) {
     for (const pair of [p.title, p.description, p.metric, p.alt, ...p.notes]) {
       assert.equal(pair.length, 2);
@@ -25,7 +25,7 @@ test('seven projects have distinct source links, localized text and local illust
     p.gallery.forEach(g => asset(g.src));
   }
   assert.equal(difyExamples.length, 5);
-  assert.equal(Object.keys(walkthroughs).length, 4);
+  assert.equal(Object.keys(walkthroughs).length, 5);
 });
 test('each role selects three projects with both PDF editions', () => {
   assert.equal(Object.keys(roles).length, 9);
@@ -36,6 +36,38 @@ test('each role selects three projects with both PDF editions', () => {
   }
   for (const name of ['Egor-Galtsev-IT-Portfolio', ...Object.keys(roles)]) {
     for (const lang of ['RU', 'EN']) asset('assets/downloads/' + name + '-' + lang + '.pdf');
+  }
+});
+
+test('eight interactive project entries, interactive Excel report, and two Dify evaluation logs', () => {
+  const demos = projects.filter(p => p.demo);
+  assert.equal(demos.length, 8);
+  for (const {id, demo} of demos) {
+    if (demo.startsWith('?')) assert.equal(demo, '?case=' + id);
+    else if (!demo.startsWith('https:')) asset(demo.split('#')[0]);
+  }
+  asset('demos/excel/index.html');
+  const {links} = projects.find(p => p.id === 'dify-rag');
+  for (const report of ['chatflow-results.json', 'retrieval-results.json']) {
+    assert.ok(links.some(l => l.href === links[0].href + '/blob/main/' + report));
+  }
+});
+test('refund examples cover every input and apply approval only above €100', () => {
+  const examples = vm.runInNewContext(read('refund-examples.js') + '\nrefundExamples');
+  assert.equal(examples.length, 18);
+  for (const price of ['€90.00', '€100.00', '€160.00']) {
+    for (const hours of [24, 48, 168]) {
+      for (const cancelled of [false, true]) {
+        const rows = examples.filter(r => r.price === price && r.hours === hours && r.cancelled === cancelled);
+        assert.equal(rows.length, 1);
+        const [row] = rows;
+        const cents = amount => Math.round(Number(amount.slice(1)) * 100);
+        assert.equal(cents(row.total), cents(row.tickets) + cents(row.returnedFee));
+        assert.equal(row.review, cents(row.total) > 10000);
+        if (cancelled) assert.equal(cents(row.total), cents(price) + cents(row.fee));
+        else assert.equal(cents(row.returnedFee), 0);
+      }
+    }
   }
 });
 test('all local entry points resolve without installing dependencies', () => {

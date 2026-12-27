@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 550" fill="none" stroke="#acbcff" stroke-width="1.3">
+  <defs><path id="r" d="M-110 280C50 350 114 119 259 152S503 333 769-55"/>
+  <g id="bundle"><use href="#r" transform="translate(0 0)"/><use href="#r" transform="translate(0 8)"/><use href="#r" transform="translate(0 16)"/><use href="#r" transform="translate(0 24)"/><use href="#r" transform="translate(0 32)"/><use href="#r" transform="translate(0 40)"/><use href="#r" transform="translate(0 48)"/><use href="#r" transform="translate(0 56)"/><use href="#r" transform="translate(0 64)"/><use href="#r" transform="translate(0 72)"/><use href="#r" transform="translate(0 80)"/><use href="#r" transform="translate(0 88)"/><use href="#r" transform="translate(0 96)"/><use href="#r" transform="translate(0 104)"/><use href="#r" transform="translate(0 112)"/><use href="#r" transform="translate(0 120)"/><use href="#r" transform="translate(0 128)"/></g></defs>
+  <use href="#bundle" transform="translate(80 -65) rotate(9 320 275)" opacity=".66"/>
+  <use href="#bundle" transform="translate(-50 142) rotate(-8 320 275)" opacity=".55"/>
+</svg>

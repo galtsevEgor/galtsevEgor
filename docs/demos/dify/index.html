@@ -1,0 +1,302 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dify · Инспектор смет</title><style>
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:16px/1.45 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,46px)}
+header,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid #ffffff42;font-size:14px}
+button,select,input{font:inherit;color:inherit;border:1px solid #ffffff69;background:transparent;border-radius:9px;padding:9px 14px;max-width:100%}
+button,select{cursor:pointer}option{background:var(--back)}
+button:hover{background:#ffffff1c}
+button[aria-pressed=true],button:active{background:var(--accent);color:var(--back);border-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,p{margin:0}h1{font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:-.04em}
+canvas{width:100%;display:block}small{font-size:14px}#motion{font-size:13px}
+@media(max-width:550px){header{padding-bottom:12px}button{padding:8px;font-size:14px}}
+:root{--back:#0b3270;--ink:#fff9ec;--accent:#ffc682}
+body{background:radial-gradient(ellipse at 35% 30%,#145db5,transparent 74%),var(--back)}
+.grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;margin:22px 0}
+canvas{touch-action:pan-y;cursor:grab;background:repeating-linear-gradient(0deg,#ffffff0c 0 1px,transparent 1px 27px),repeating-linear-gradient(90deg,#ffffff0c 0 1px,transparent 1px 27px);border-radius:15px}
+h1{font-size:clamp(22px,3vw,36px);margin:14px 0 18px;overflow-wrap:anywhere}
+#sum{font-size:34px;font-weight:bold}#detail{padding:15px 20px;border-radius:12px;color:var(--back);background:var(--ink);overflow-wrap:anywhere}
+label{display:block;color:#c1dbff;margin:16px 0 6px}select,input{width:100%}#codes,#rank,.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#codes button,#rank button{font-size:14px}#status{color:var(--accent)}#source{font-size:14px}#part{font:600 14px monospace;letter-spacing:.06em;color:var(--accent)}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:14px}canvas{max-width:315px;margin:auto}.buttons{justify-content:center}#sum{font-size:26px}}
+</style>
+<main>
+<header><b>Dify &nbsp; / &nbsp; Инспектор смет</b><button id="motion"></button></header>
+<div class="grid"><div>
+<canvas width="900" height="790" aria-label="3D-схема. Вращайте горизонтальным движением или кнопками."></canvas>
+<div class="buttons"><button id="fold">Собрать</button><button id="left" aria-label="Влево">↶</button><button id="right" aria-label="Вправо">↷</button></div>
+</div><div>
+<div id="part"></div><h1 id="name"></h1>
+<div id="detail" aria-live="polite"><b id="price"></b><div id="sum"></div><div id="source"></div></div>
+<label for="search">Поиск в CSV по коду или описанию</label>
+<input type="search" id="search" placeholder="Например, стяжка 60 или EST-101">
+<div id="codes"></div></div></div>
+<header><b>Результаты поиска Dify</b><span id="status"></span></header>
+<label for="cases">Запрос из сохранённого прогона</label>
+<select id="cases"><option value="">Выберите запрос для сравнения с каталогом</option></select>
+<div id="rank"></div><small>Место в выдаче показывает порядок кандидатов. Количество и цена взяты из локальной сметы. Поиск по CSV работает без модели.</small>
+</main>
+<script>
+const {rows,cases}={"cases": [{"query": "Найди EST-101", "passed": true, "ranks": [["EST-101"]]}, {"query": "Нужно поштукатурить кирпичную стену внутри цементным раствором, слой два сантиметра", "passed": true, "ranks": [["EST-101"], ["EST-102"], ["EST-103"]]}, {"query": "Стяжка из цемента и песка толщиной 6 см", "passed": true, "ranks": [["EST-205"], ["EST-201"]]}, {"query": "Положить керамогранит на пол на клей", "passed": true, "ranks": [["EST-203"]]}, {"query": "Монтаж медных труб отопления диаметром 22 мм", "passed": true, "ranks": []}], "rows": {"EST-201": {"code": "EST-201", "name": "Устройство цементно-песчаной стяжки пола толщиной 40 мм", "unit": "m2", "qty": "85.0", "price": "165.00", "total": "14025.00", "file": "estimate_floors.csv", "row": 2}, "EST-202": {"code": "EST-202", "name": "Устройство самовыравнивающегося наливного пола толщиной 5 мм", "unit": "m2", "qty": "85.0", "price": "112.75", "total": "9583.75", "file": "estimate_floors.csv", "row": 3}, "EST-203": {"code": "EST-203", "name": "Укладка керамогранитной плитки на пол на клею", "unit": "m2", "qty": "48.0", "price": "315.50", "total": "15144.00", "file": "estimate_floors.csv", "row": 4}, "EST-204": {"code": "EST-204", "name": "Укладка ламината на подложку без устройства плинтуса", "unit": "m2", "qty": "37.0", "price": "125.00", "total": "4625.00", "file": "estimate_floors.csv", "row": 5}, "EST-205": {"code": "EST-205", "name": "Устройство цементно-песчаной стяжки пола толщиной 60 мм", "unit": "m2", "qty": "42.0", "price": "218.00", "total": "9156.00", "file": "estimate_floors.csv", "row": 6}, "EST-101": {"code": "EST-101", "name": "Штукатурка внутренних кирпичных стен цементно-песчаным раствором слоем 20 мм", "unit": "m2", "qty": "120.0", "price": "185.50", "total": "22260.00", "file": "estimate_walls.csv", "row": 2}, "EST-102": {"code": "EST-102", "name": "Штукатурка внутренних бетонных стен гипсовой смесью слоем 10 мм", "unit": "m2", "qty": "95.5", "price": "142.00", "total": "13561.00", "file": "estimate_walls.csv", "row": 3}, "EST-103": {"code": "EST-103", "name": "Шпаклевка внутренних стен под окраску в два слоя", "unit": "m2", "qty": "140.0", "price": "78.25", "total": "10955.00", "file": "estimate_walls.csv", "row": 4}, "EST-104": {"code": "EST-104", "name": "Окраска подготовленных внутренних стен водно-дисперсионной краской в два слоя", "unit": "m2", "qty": "140.0", "price": "65.00", "total": "9100.00", "file": "estimate_walls.csv", "row": 5}, "EST-105": {"code": "EST-105", "name": "Облицовка внутренних стен керамической плиткой на клею", "unit": "m2", "qty": "32.5", "price": "295.00", "total": "9587.50", "file": "estimate_walls.csv", "row": 6}}};
+const $=id=>document.getElementById(id),codes=Object.keys(rows);
+const state={yaw:0,fold:false}, floorCodes=['EST-205','EST-201','EST-203','EST-202','EST-204'];
+let started=0,selected='',drag=null;
+function catalogue(){
+ $('cases').value='';
+ $('status').textContent='Просмотр CSV';
+ $('rank').replaceChildren();
+}
+function button(code,title,ranked=false){
+ const b=document.createElement('button');b.type='button';b.textContent=title;b.dataset.code=code;
+ b.onclick=()=>{if(!ranked)catalogue();choose(code)};
+ return b;
+}
+function choose(code){
+ selected=code;
+ const row=Object.hasOwn(rows,code)?rows[code]:null;
+ state.i=row?floorCodes.indexOf(code):-1;
+ $('part').textContent=row?code+' / '+(code.startsWith('EST-1')?'СТЕНЫ':code.startsWith('EST-2')?'ПОЛ':'СМЕТА'):'ПОИСК В КАТАЛОГЕ';
+ $('name').textContent=row?.name||'Нет позиции в смете';
+ $('sum').textContent=row?Number(row.total).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}):'Нет цены';
+ $('price').textContent=row?row.qty+' '+(row.unit==='m2'?'м²':row.unit)+' × '+row.price:'';
+ $('source').textContent=row?row.file+' · строка '+row.row:code?'Код '+code+' отсутствует в CSV.':'Уточните код или описание работы.';
+ for(const b of document.querySelectorAll('[data-code]'))b.setAttribute('aria-pressed',String(b.dataset.code===code));
+ redraw();
+}
+function filter(){
+ const words=$('search').value.toLowerCase().trim().split(/\s+/);
+ const matches=codes.filter(code=>words.every(w=>(code+' '+rows[code].name).toLowerCase().includes(w)));
+ $('codes').replaceChildren(...matches.map(c=>button(c,c)));
+ choose(matches.includes(selected)?selected:matches[0]||'');
+}
+function loadRun(){
+ const item=cases[$('cases').value];
+ if(!item){catalogue();filter();return}
+ $('search').value='';filter();
+ $('status').textContent=item.passed?'Проверка пройдена':'Проверка не пройдена';
+ const ranked=item.ranks.flatMap((batch,i)=>batch.map(code=>button(code,(i+1)+' · '+code,true)));
+ $('rank').replaceChildren(...(ranked.length?ranked:[item.ranks.length?'В выдаче нет распознанного кода':'Нет кандидатов']));
+ choose(ranked[0]?.dataset.code||'');
+}
+$('search').oninput=()=>{catalogue();filter()};
+$('cases').onchange=loadRun;
+cases.forEach((v,i)=>$('cases').add(new Option(v.query,i)));
+$('fold').onclick=()=>{state.fold=!state.fold;state.folding=running;started=elapsed;$('fold').textContent=state.fold?'Разобрать':'Собрать';redraw()};
+$('left').onclick=()=>{state.yaw-=PI/6;redraw()};
+$('right').onclick=()=>{state.yaw+=PI/6;redraw()};
+const painters={},PI=Math.PI,TAU=PI*2, clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const mix=(x,y,p)=>x+(y-x)*p;
+const wave=(u)=>Math.sin(PI*clamp(u));
+const ease=t=>1-(1-clamp(t))**3;
+const noise=i=>{const n=Math.sin(i*223.173+17)*3456.212;return n-Math.floor(n)};
+// Geometry for polygons, paths, circular lights and shaded surfaces.
+function poly(points,close=true){
+ const path=new Path2D();points.forEach(([x,y],i)=>i?path.lineTo(x,y):path.moveTo(x,y));if(close)path.closePath();return path
+}
+function face(c,points,color,edge,weight=1){
+ const path=poly(points);
+ c.fillStyle=color;c.fill(path);
+ if(edge){c.strokeStyle=edge;c.lineWidth=weight;c.stroke(path)}
+ return path
+}
+function stroke(c,points,color,weight=1){
+ c.strokeStyle=color;c.lineWidth=weight;c.stroke(poly(points,false))
+}
+function glow(c,x,y,r,color){
+ const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+ c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)
+}
+function circle(c,x,y,r,color){
+ c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=color;c.fill()
+}
+function tint(c,x,y,u,v,...colors){
+ const g=c.createLinearGradient(x,y,u,v);
+ colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));return g
+}
+function label(c,text,x,y,size,color,align='center'){
+ c.font='bold '+size+'px "Golos Text", "Segoe UI", sans-serif';c.textAlign=align;c.fillStyle=color;c.fillText(text,x,y)
+}
+
+const floor=({c,t,x,y,f,hot})=>{
+ const choice=state.i,isTile=choice===2,isPipe=choice===-1,isLevel=choice===3,isWood=choice===4;
+ const theta=.64+(state.yaw||0)+.12*Math.sin(.72*t)+x*.095,ca=Math.cos(theta),sa=Math.sin(theta);
+ const pitch=.435+.043*y+.009*Math.sin(t),R=116;
+ const explode=state.fold?(state.folding?1-ease(f):0):(state.folding?ease(f):1),gap=explode*(1+.04*Math.sin(2*t));
+ const thick=choice===1?20:31;
+ const base=237+32*gap,bed=base-7-(isPipe?36:43)*gap,top=bed-thick-4-(isPipe?86:65)*gap;
+ const vec=(u,v,z)=>[217+ca*u-sa*v,z+pitch*(sa*u+ca*v)];
+ const square=(z,r=R)=>[vec(-r,-r,z),vec(r,-r,z),vec(r,r,z),vec(-r,r,z)];
+ const shadow=(z,r,blur,color)=>{c.save();c.filter='blur('+blur+'px)';face(c,square(z,r),color);c.restore()};
+ const corners=square(0),bottom=square(base+25);
+ c.setLineDash([3,6]);
+ corners.forEach(([a,b],j)=>stroke(c,[[a,b+top-19],bottom[j]],'#b8e6ff92',1));
+ c.setLineDash([]);
+ face(c,square(base+41,125),'#0a267533','#72bfff96');
+ shadow(base+38,115,8,'#0115408c');
+ const slab=(z,h,palette,act,speckle)=>{
+   const a=square(z),b=square(z+h);
+   for(let j=0;j<4;j++){
+    const k=(j+1)%4;
+    if(a[j][0]<=a[k][0])continue;
+    const p=face(c,[a[j],a[k],b[k],b[j]],palette[j%2+1],'#05133245',.7);
+    if(act)hot.push([p,act]);
+    for(let m=0;m<speckle;m++){
+     const s=noise(130*j+m),x=mix(a[j][0],a[k][0],s),y=mix(a[j][1],a[k][1],s)+1+noise(m+7)*(h-2);
+     circle(c,x,y,noise(4*m+5)*1.45+.22,m%4?'#110d1b3d':'#fffbdb91')
+    }
+    stroke(c,[a[j],a[k]],'#ffffff94',1.25);
+   }
+   const p=face(c,a,palette[0],'#eeeef98c',1);
+   if(act)hot.push([p,act]);
+ };
+ slab(base,21,['#6b96c2','#385686','#253c69'],null,125);
+ slab(base-5,5,['#224375','#0d284e','#0f305e']);
+ for(let j=0;j<13;j++){
+   const u=-108+18*j;
+   stroke(c,[vec(u,-110,base-6),vec(u,110,base-6)],'#73a0ca',.8);
+   stroke(c,[vec(-110,u,base-6),vec(110,u,base-6)],'#719ac9',.8)
+ }
+ shadow(base-7,103,7,'#000f4099');
+ const selected=choice<2;
+ slab(bed-thick,thick,selected?[tint(c,55,bed-30,355,bed,'#ffdfad','#ffb55e','#ffe4a6'),'#e48030','#b45823']:['#9cb6cc','#6488b1','#476799'],choice===1?'pick0':'pick1',165);
+ for(let j=0;j<430;j++){
+   const [a,b]=vec(noise(j+6)*227-114,noise(j*3+2)*227-114,bed-thick);
+   circle(c,a,b,noise(j+199)*1.15,j%3?'#72431e3d':'#fff9d599')
+ }
+ if(isPipe){
+   const run=[];for(let i=0;i<6;i++){
+    const u=-90+i*36,dir=i%2?1:-1;
+    run.push(vec(u,dir*87,bed-thick-12),vec(u,-dir*87,bed-thick-12));
+    if(i<5)for(let j=1;j<=18;j++)run.push(vec(u+18-18*Math.cos(j*PI/18),-dir*(87+18*Math.sin(j*PI/18)),bed-thick-12))
+   }
+   stroke(c,run.map(([a,b])=>[a,b+4]),'#482036ad',11);
+   ['#862e18','#cb5331','#ff9b5d','#ffe7c7'].forEach((color,j)=>stroke(c,run.map(([a,b])=>[a,b-j*.78]),color,10-j*2.7))
+ }
+ if(isLevel){
+   slab(top,5,[tint(c,115,top-40,334,top+18,'#ffb44e','#fff6c2','#ffb75c'),'#e4903b','#c5742a'],'pick3',0);
+   const sheen=85*Math.sin(t*.8);
+   stroke(c,[vec(-102,sheen-12,top),vec(102,sheen+10,top)],'#fff7d779',4);
+ }else if(isWood){
+   slab(top,7,['#af6434','#b36738','#995025'],'pick4',0);
+   for(let j=0;j<10;j++){
+     const v=-R+2*R*j/10,end=v+2*R/10-1.5;
+     const seam=(j%3-1)*62;
+     for(const [u,d] of [[-R,seam-1],[seam,R]]){
+       const plank=[[u,v],[d,v],[d,end],[u,end]].map(([a,b])=>vec(a,b,top));
+       face(c,plank,['#ffca84','#f2b068','#ffe5b0'][(j+(u===seam?1:0))%3]);
+       for(let l=1;l<=4;l++){
+         const wood=v+l*4;
+         stroke(c,[vec(u,wood,top),vec((u+d)/2,wood+noise(l+j)*2,top),vec(d,wood,top)],'#ac551c46',.7);
+       }
+     }
+   }
+ }else{
+ const tex=isTile?['#fff3d2','#ffb95e','#ec7926']:['#fbfbfc','#cbe4fa','#91b6da'];
+ const q=6,tiles=[];
+ for(let j=0;j<q;j++)for(let k=0;k<q;k++){
+    const u=-R+R*2/q*(j+.5),v=-R+R*2/q*(k+.5);
+    tiles.push({u,v,d:vec(u,v,0)[1],j,k})
+ }
+ tiles.sort((a,b)=>a.d-b.d);
+  
+ for(const {u,v,d,j,k} of tiles){
+   const r=R/q-.65;
+   const z=top-(isTile?wave((t*.37-j*.071-k*.056)%1)*9:0)-2*gap*Math.sin(t*1.6+j*.33+k*.25);
+   const tile=(z)=>[[u-r,v-r],[u+r,v-r],[u+r,v+r],[u-r,v+r]].map(([a,b])=>vec(a,b,z));
+   const a=tile(z),b=tile(z+7),id=j*q+k;
+   for(let l=0;l<4;l++){
+    const m=(l+1)%4;if(a[l][0]>a[m][0])hot.push([face(c,[a[l],a[m],b[m],b[l]],l%2?tex[2]:tex[1]),'pick2'])
+   }
+   const p=face(c,a,tint(c,a[0][0],a[0][1],a[2][0],a[2][1],tex[0],tex[1]),'#ffffffcc',.75);
+   hot.push([p,'pick2']);
+   const flicker=Math.max(0,1-Math.abs((t*105%520)-205-u-v*.6)/40);
+   if(flicker>0){c.globalAlpha=flicker*.68;face(c,a,'#fff');c.globalAlpha=1}
+   if(noise(id+33)<.53)stroke(c,[vec(u-r,v-r*.2,z),vec(u+r*.12,v-r*.31,z),vec(u+r*.32,v-r*.7,z),vec(u+r,v-r*.85,z)],'#6c92af33',.8)
+ }
+ }
+ const far=Math.max(...corners.map(p=>p[1]));
+ const low=base+far+31;
+ stroke(c,[[47,low],[389,low]],'#abdaff8c',1);
+ for(let j=0;j<=38;j++){let u=47+9*j;stroke(c,[[u,low],[u,low+(j%5?3:7)]],'#c6e7ffbb',.85)}
+ const z=isTile||isWood||isLevel?top:isPipe?bed-thick-9:bed-2;
+ const a=302,b=z+far*.46-6;
+ stroke(c,[[a,b],[364,b-28],[432,b-28]],'#fffdec',1.4);
+ circle(c,a,b,7,'#24488066');circle(c,a,b,3.5,'#fff9e9');
+ label(c,isPipe?'Трубы':['60 мм','40 мм','Плитка','5 мм','Ламинат'][choice],432,b-34,14,'#fff9e9','right');
+};
+
+function paint(p){
+ if(floorCodes.includes(selected)||(!selected&&/труб/i.test($('search').value||$('cases').selectedOptions[0]?.text||'')))return floor(p);
+ const {c,x,y,t}=p,wall=selected.startsWith('EST-1');
+ const a=state.yaw+x*.19+Math.sin(t*.6)*.1, gap=33*(state.fold?(state.folding?1-ease(p.f):0):(state.folding?ease(p.f):1));
+ const point=(u,v,h)=>[224+u*Math.cos(a)+Math.sin(a)*h+v*.19,207+v*(wall?.95:.48)+u*.16-h*(wall?.32:1)];
+ for(let i=-1;i<=1;i++){
+   const h=i*(gap+10),base=[[ -136,-119],[136,-119],[136,119],[-136,119]].map(([u,v])=>point(u,v,h));
+   face(c,base,i<1?'#aac1d8':selected?'#ffbd75':'#4781bb', '#d4eeff');
+   if(i===1 && selected==='EST-105'){
+     for(let n=1;n<5;n++)stroke(c,[point(-136+54.4*n,-119,h),point(-136+54.4*n,119,h)],'#fdf3d9',2);
+     for(let n=1;n<5;n++)stroke(c,[point(-136,-119+47.6*n,h),point(136,-119+47.6*n,h)],'#fdf3d9',2);
+   }
+   if(selected!=='EST-101'&&i>=0)continue;
+   for(let j=1;j<=6;j++)stroke(c,[point(-136,-119+j*34,h),point(136,-119+j*34,h)],'#0b32704d');
+   for(let j=0;j<7;j++)for(let u=-90+35*(j%2);u<136;u+=70)stroke(c,[point(u,-119+j*34,h),point(u,-85+j*34,h)],'#0b32704d');
+ }
+ label(c,selected||'∅',220,375,18,'white');
+}
+const canvas=document.querySelector("canvas"), ctx=canvas.getContext("2d");
+const motion=document.getElementById("motion"), media=matchMedia("(prefers-reduced-motion: reduce)");
+let running=!media.matches, visible=true, frame=0, elapsed=0, last=0, x=0, y=0, hot=[];
+function render(now){
+  frame=0;
+  if(!visible||document.hidden){last=0;return}
+  if(running && last)elapsed+=Math.min(70,now-last)/1000;
+  last=now;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.save();
+  ctx.scale(2,2);
+  ctx.lineCap=ctx.lineJoin='round';
+  hot=[];
+  paint({c:ctx,t:elapsed,f:running?clamp((elapsed-started)/.9):1,w:canvas.width/2,x,y,hot});
+  ctx.restore();
+  if(running) redraw();
+}
+function redraw(){if(!frame)frame=requestAnimationFrame(render)}
+function toggle(value){
+  running=value;last=0;
+  motion.textContent=running?'Ⅱ  Пауза':'▷  Включить движение';
+  redraw();
+}
+canvas.addEventListener('pointermove',e=>{
+  if(!running||e.pointerType!=='mouse')return;
+  const r=canvas.getBoundingClientRect();
+  x=(e.clientX-r.left)*2/r.width-1;
+  y=(e.clientY-r.top)*2/r.height-1;
+});
+canvas.onpointerleave=()=>{x=y=0};
+media.onchange=()=>toggle(!media.matches);
+motion.onclick=()=>toggle(!running);
+document.addEventListener('visibilitychange',redraw);
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;redraw()}).observe(canvas);
+toggle(running);
+
+canvas.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:state.yaw}};
+canvas.addEventListener('pointermove',e=>{
+ if(drag?.id!==e.pointerId)return;
+ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
+ if(drag.moved){state.yaw=drag.yaw+TAU*(e.clientX-drag.x)/canvas.clientWidth;redraw()}
+});
+canvas.onpointercancel=()=>{drag=null};
+canvas.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;
+ if(!drag.moved){
+  const hit=hot.findLast(([path])=>ctx.isPointInPath(path,450*e.offsetX/canvas.clientWidth,395*e.offsetY/canvas.clientHeight));
+  if(hit){catalogue();$('search').value='';filter();choose(floorCodes[+hit[1].slice(4)])}
+ }
+ drag=null;
+};
+filter();
+if(cases.length){$('cases').value=String(Math.max(0,cases.findIndex(q=>q.ranks[0]?.includes('EST-205'))));loadRun()}
+else {catalogue();$('cases').disabled=true;$('cases').options[0].text='В сохранённом прогоне нет запросов'}
+</script></html>

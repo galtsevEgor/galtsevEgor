@@ -14,6 +14,11 @@ const walkthroughs = {
     ['CRM ✕   TG ✓', 'После перезапуска CRM недоступна. Повтор уведомления обходит создание контакта и сделки.', 'After a restart the CRM is down. Retrying the alert skips contact and deal creation.'],
     ['1 + 1', 'Сверка находит одну сделку и одно уведомление. Повторная доставка с тем же ключом не создаёт копий.', 'Reconciliation finds one deal and one notification. The same key prevents a duplicate in the demo.']
   ],
+  'ticket-agent': [
+    ['€90', 'Клиент просит вернуть деньги. Агент проверяет заказ и готовит карточку. Сумму считает код.', 'The customer asks for a refund. The agent checks the order and prepares a card. Code sets the amount.'],
+    ['20 → 1', 'Двадцать одновременных подтверждений дают один возврат.', 'Twenty simultaneous confirmations produce one refund.'],
+    ['€168', 'Возврат больше €100 после согласия клиента ждёт оператора.', 'After the customer agrees, a refund above €100 waits for an operator.']
+  ],
   'telegram-booking': [
     ['A + B → 14:00', 'Два клиента запрашивают один свободный слот.', 'Two clients request the same available slot.'],
     ['201 / 409', 'Сохранена одна запись. Второй клиент получает конфликт и выбирает другое время.', 'One booking is saved. The second client receives a conflict and can choose another time.'],
@@ -35,12 +40,12 @@ function walkthrough(id) {
   const status = element('div', 'walkthrough-step');
   status.setAttribute('aria-live', 'polite');
   status.append(metric, explanation);
-  const advance = element('button', 'button button-accent');
+  const advance = element('button', 'button button-ink button-small');
   advance.type = 'button';
   let index = 0;
   const display = () => {
     const [value, ru, en] = steps[index];
-    heading.textContent = translate('sample') + ' · ' + (index + 1) + '/' + steps.length;
+    heading.textContent = translate('sample');
     metric.textContent = value;
     explanation.textContent = localize([ru, en]);
     advance.textContent = translate(index === steps.length - 1 ? 'replay' : 'nextStep');

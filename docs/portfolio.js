@@ -1,11 +1,11 @@
 const copy = {
   "title": [
-    "Егор Гальцев · IT-портфолио",
-    "Egor Galtsev · IT Portfolio"
+    "Егор Гальцев, full-stack разработчик",
+    "Egor Galtsev, full-stack developer"
   ],
   "meta": [
-    "IT-портфолио Егора Гальцева: веб-разработка, Telegram-боты, n8n/CRM-интеграции, Dify RAG и автоматизация Excel/CSV на Python.",
-    "IT Portfolio of Egor Galtsev: web development, Telegram bots, n8n CRM pipelines, Dify RAG and Python Excel automation."
+    "Егор Гальцев, full-stack разработчик. ИИ-агенты, Telegram-боты, интеграции с CRM и веб-сервисы на TypeScript и Python. Девять проектов, восемь открываются в браузере.",
+    "Egor Galtsev, full-stack developer. AI agents, Telegram bots, CRM integrations and web apps in TypeScript and Python. Nine projects, eight of them run in your browser."
   ],
   "skip": [
     "Перейти к проектам",
@@ -35,97 +35,49 @@ const copy = {
     "Опыт",
     "Experience"
   ],
-  "expertise": [
-    "Направления",
-    "Services"
-  ],
   "contact": [
     "Контакты",
     "Contact"
   ],
-  "heroEyebrow": [
-    "Full-stack TypeScript · автоматизация",
-    "Full-stack TypeScript · Automation"
-  ],
-  "firstName": [
-    "Егор",
-    "Egor"
-  ],
-  "lastName": [
-    "Гальцев",
-    "Galtsev"
-  ],
   "heroDescription": [
-    "Создаю сервисы для бронирования, работы с заявками и обработки данных. В проектах показываю, как система ведёт себя при одновременных запросах, повторах и сбоях.",
-    "I build booking systems, CRM integrations and data tools. My projects show how they handle competing requests, retries and partial failures."
-  ],
-  "viewWork": [
-    "Смотреть проекты",
-    "Explore projects"
+    "Свяжу сайт и Telegram с CRM, настрою онлайн-запись или соберу помощника для поддержки. Покажу, как система ведёт себя при сбоях.",
+    "I connect websites and Telegram to your CRM, build booking systems and help support teams find answers. I’ll show you how each handles failures."
   ],
   "telegram": [
     "Написать в Telegram",
     "Message on Telegram"
   ],
-  "email": [
-    "Написать на почту",
-    "Email me"
-  ],
-  "heroPreviewLabel": [
-    "Открыть кейс EventFlow",
-    "Open EventFlow case"
-  ],
-  "projectPreview": [
-    "Открыть кейс ↗",
-    "View case ↗"
-  ],
-  "eventAlt": [
-    "Схема зала EventFlow с выбором мест и временной бронью",
-    "EventFlow hall seat map selecting seats with timed reservation"
-  ],
-  "eventCaption": [
-    "Бронирование мест и QR-билеты",
-    "Seat reservations and QR passes"
-  ],
   "experience": [
-    "7 открытых проектов",
-    "7 public projects"
+    "Около 2,5 лет коммерческой разработки",
+    "About 2.5 years of commercial development"
   ],
   "location": [
-    "Удалённая работа",
-    "Remote"
+    "Тирасполь, Молдова · Удалённо",
+    "Moldova · Remote (Europe/Chisinau)"
   ],
   "selectedWork": [
-    "Избранные проекты",
+    "Открытые проекты",
     "Selected projects"
   ],
   "workDescription": [
-    "Выберите направление или откройте проект. В каждом кейсе есть сценарий проверки, исходный код и ограничения демо.",
-    "Choose a focus or open a project for the scenario, source code and limits of the demo."
+    "Восемь демо можно попробовать в браузере. У каждого проекта есть открытый код, проверки и описание ограничений.",
+    "Try eight demos in your browser. Each project includes source code, checks and known limitations."
   ],
   "filterCount": [
     "Показано проектов",
     "Visible projects"
   ],
-  "recordedResponse": [
-    "Сохранённые ответы стенда Dify (RU)",
-    "Recorded Dify demo outputs (RU)"
-  ],
-  "expertiseHeading": [
-    "С чем могу помочь",
-    "How I Can Help"
-  ],
   "expertiseLink": [
-    "Смотреть кейсы",
-    "See matching cases"
+    "Смотреть примеры ↑",
+    "See examples ↑"
   ],
   "contactHeading": [
-    "Связаться со мной",
-    "Get in touch"
+    "Обсудим задачу",
+    "Let’s talk"
   ],
   "contactDescription": [
-    "Открыт к удалённой работе в команде и проектным задачам. Напишите о роли, продукте и ближайшей задаче.",
-    "Available for remote engineering roles and project work. Tell me about your team, product and the first problem to solve."
+    "Пришлите пример без личных данных и опишите, что должно получиться. Предложу первый шаг, сроки и способ проверить результат. Беру проекты и ищу удалённую работу в команде.",
+    "Send a sample without personal data and tell me the outcome you need. I’ll suggest a first step, a timeline and a way to check the result. Available for freelance projects and remote team roles."
   ],
   "pdfPortfolio": [
     "Портфолио в PDF",
@@ -140,88 +92,220 @@ const copy = {
     "Case screenshot selector"
   ],
   "focus": [
-    "Подборка для роли",
+    "Подборка",
     "Focus"
   ],
   "allRoles": [
-    "Все направления",
-    "All disciplines"
+    "Все роли",
+    "All roles"
   ],
   "evidence": [
-    "Как проверить",
-    "How to verify"
+    "Что проверено",
+    "What was checked"
   ],
   "proof": [
-    "Посмотреть проверку ↗",
-    "View the check ↗"
+    "Посмотреть проверку",
+    "See the check"
   ],
   "source": [
-    "Код проекта ↗",
-    "Source code ↗"
+    "Код проекта",
+    "Source code"
   ],
   "open": [
-    "Разбор проекта ↗",
-    "View case ↗"
+    "Разбор проекта",
+    "Project details"
   ],
   "limits": [
-    "Границы проверки",
-    "Scope"
-  ],
-  "scenario": [
-    "Сценарий по шагам",
-    "Walkthrough"
+    "Чего здесь нет",
+    "What is not covered"
   ],
   "nextStep": [
-    "Дальше →",
-    "Next →"
+    "Дальше",
+    "Next"
   ],
   "replay": [
-    "В начало ↺",
-    "Restart ↺"
-  ],
-  "external": [
-    "Открыть на GitHub",
-    "Open on GitHub"
+    "Сначала",
+    "Start again"
   ],
   "sample": [
-    "Модель сценария в браузере",
-    "Browser walkthrough"
+    "Как это работает, по шагам",
+    "How it works, step by step"
+  ],
+  "clientsNav": [
+    "Результаты",
+    "Results"
+  ],
+  "heroOne": [
+    "Боты, CRM и ИИ",
+    "Bots, CRM and AI"
+  ],
+  "heroTwo": [
+    "для бизнеса",
+    "for businesses"
+  ],
+  "clientsHeading": [
+    "Результаты для клиентов",
+    "Client results"
+  ],
+  "clientsNote": [
+    "Код и данные клиентов закрыты, поэтому здесь только результат. Как я работаю, видно по открытым проектам выше.",
+    "Client code and data stay private, so only the results are here. The open projects above show how I work."
+  ],
+  "languagesSpoken": [
+    "Русский родной, английский B2",
+    "Native Russian, English B2"
+  ],
+  "tryDemo": [
+    "Открыть демо",
+    "Open the demo"
+  ],
+  "expHeading": [
+    "Коммерческий опыт",
+    "Professional experience"
+  ],
+  "expDescription": [
+    "Периоды работы пересекаются. Данные, код и переписка клиентов закрыты по NDA.",
+    "These engagements overlap. Client code, records and messages are under NDA."
+  ],
+  "recordedResponse": [
+    "Сохранённые ответы Dify",
+    "Recorded Dify answers, in Russian"
+  ],
+  "specialty": [
+    "Full-stack разработчик · TypeScript и Python",
+    "Full-stack developer · TypeScript and Python"
+  ],
+  "discuss": [
+    "Обсудить задачу",
+    "Discuss a project"
+  ],
+  "seeWork": [
+    "Смотреть проекты ↓",
+    "See projects ↓"
+  ],
+  "trackRecord": [
+    "11 заказов для 7 клиентов. Четверо вернулись.",
+    "11 projects for 7 clients. Four came back."
+  ],
+  "stageTitle": [
+    "Демо магазина билетов",
+    "Ticket shop demo"
+  ],
+  "stageNote": [
+    "Сумму считает код на Python. ИИ-агент не может придумать цифры.",
+    "Python rules calculate the amount. The AI agent cannot invent numbers."
+  ],
+  "stageLink": [
+    "Как работает агент поддержки →",
+    "How the support agent works →"
+  ],
+  "discussShort": [
+    "Обсудить задачу →",
+    "Discuss a task →"
+  ],
+  "services": [
+    "Услуги",
+    "Services"
+  ],
+  "servicesHeading": [
+    "С чего можно начать",
+    "A first project together"
+  ],
+  "pricingNote": [
+    "Выберите цену и срок. Это 18 готовых расчётов из правил магазина на Python. События вымышлены, деньги не списываются.",
+    "Change the price and time. These 18 examples come from the shop’s Python rules. Events are fictional and no money changes hands."
+  ],
+  "discussSimilar": [
+    "Обсудить похожую задачу →",
+    "Discuss a similar project →"
+  ],
+  "pdfAction": [
+    "Скачать PDF",
+    "Download PDF"
   ]
 };
 
 const categories = {
   "all": [
-    "Все проекты",
-    "All projects"
+    "Все",
+    "All"
   ],
   "automation": [
-    "CRM, n8n и Telegram",
-    "CRM, n8n & Telegram"
+    "Боты и CRM",
+    "Bots & CRM"
   ],
   "ai-data": [
-    "AI и данные",
-    "AI and data"
+    "ИИ и данные",
+    "AI & data"
   ],
   "web": [
-    "Веб-приложения и API",
-    "Web Apps & APIs"
+    "Веб-приложения",
+    "Web apps"
   ]
 };
 
 const expertise = {
-  automation: [
-    'Связываю формы сайта, Telegram и CRM через n8n. Настраиваю повторную доставку, сверку заявок и запись на услуги с защитой от двойной брони.',
-    'I connect web forms, Telegram and CRMs with n8n. I build retry queues, reconcile incoming leads and prevent double bookings.'
+  "automation": [
+    "Подключу одну форму к CRM. Проверим доставку при сбое и повторную отправку одной заявки. Передам схему и инструкцию для менеджера.",
+    "I’ll connect one form to your CRM, test an outage and a repeated submission, then hand over the workflow and a guide for your team."
   ],
-  'ai-data': [
-    'Настраиваю поиск по документам в Dify и проверяю ответы по источникам. На Python автоматизирую сверку Excel и CSV с CRM и формирую отчёт по спорным строкам.',
-    'I build document search in Dify and check answers against their sources. I use Python to reconcile Excel and CSV imports with CRM data and report rejected rows.'
+  "ai-data": [
+    "Проверю помощника на десяти ваших вопросах. Отмечу ответы с источниками, ошибки и случаи, когда вопрос нужно передать человеку.",
+    "I’ll test an assistant against ten of your questions, documenting sources, misses and cases that need a person."
   ],
-  web: [
-    'Фронтенд на React/Next.js и TypeScript, backend REST API на Node.js/NestJS и PostgreSQL с транзакциями, фоновыми очередями, ролевым доступом и Playwright E2E тестами.',
-    'React/Next.js TypeScript interfaces, Node.js/NestJS & PostgreSQL REST APIs with transactions, queues, RBAC guards and Playwright E2E coverage.'
+  "web": [
+    "Воспроизведу ошибку в форме или API, исправлю её и добавлю тест. Вы получите шаги проверки и запись результата.",
+    "I’ll reproduce a form or API bug, fix it and add a regression test. You get the steps to verify the fix and a record of the result."
   ]
 };
+
+const expertiseMeta = {
+  "automation": [
+    "Стартовая задача: 2–4 дня · Схема n8n, проверка сбоя и инструкция",
+    "Starter scope: 2–4 days · Workflow, outage test and handoff guide"
+  ],
+  "ai-data": [
+    "Стартовая задача: 2–3 дня · Отчёт по ответам, источникам и отказам",
+    "Starter scope: 2–3 days · Answer audit with sources and failure cases"
+  ],
+  "web": [
+    "Стартовая задача: 1–3 дня · Исправление в репозитории и автотест",
+    "Starter scope: 1–3 days · Patch in your repo plus a regression test"
+  ]
+};
+
+const results = [
+  [
+    [
+      "648 заявок в CRM",
+      "648 leads in the CRM"
+    ],
+    [
+      "За месяц 634 заявки дошли сразу, ещё 14 после повторной отправки. Сверил все сделки в amoCRM по внешним ID.",
+      "634 leads went through immediately and 14 after retries in one month. I matched all 648 amoCRM deals by external ID."
+    ]
+  ],
+  [
+    [
+      "С 53 до 4 SQL-запросов",
+      "53 to 4 SQL queries"
+    ],
+    [
+      "Устранил N+1 в списке закупок на 50 строк. На одном фильтре медиана ответа API снизилась с 840 до 230 мс. По 30 запросов на копии базы.",
+      "Removed an N+1 query on a 50-row procurement page. Median API time for one filter fell from 840 to 230 ms across 30 requests per version on a database copy."
+    ]
+  ],
+  [
+    [
+      "С 95 до 38 секунд",
+      "95 to 38 seconds"
+    ],
+    [
+      "Медианное время поиска ответа в поддержке. Сравнил по 40 обращений до и после запуска помощника на Dify для 12 операторов.",
+      "Median time to find a support answer. I compared 40 enquiries before and 40 after introducing a Dify assistant for 12 agents."
+    ]
+  ]
+];
 
 const roles = {
   'full-stack': ['Full-stack', 'eventflow', 'crm-dashboard', 'schedule-api'],
@@ -230,7 +314,7 @@ const roles = {
   automation: ['CRM / n8n', 'crm-n8n', 'dify-rag', 'telegram-booking'],
   telegram: ['Telegram', 'telegram-booking', 'crm-n8n', 'eventflow'],
   data: ['Python / ETL', 'excel-reconcile', 'dify-rag', 'crm-n8n'],
-  ai: ['AI / RAG', 'dify-rag', 'crm-n8n', 'excel-reconcile'],
+  ai: ['AI / RAG', 'ticket-agent', 'dify-rag', 'briefly'],
   qa: ['QA', 'eventflow', 'telegram-booking', 'crm-n8n'],
   devops: ['DevOps', 'eventflow', 'crm-n8n', 'schedule-api']
 };
@@ -238,6 +322,12 @@ const url = new URL(window.location.href);
 const requestedRole = url.searchParams.get('role');
 let role = Object.hasOwn(roles, requestedRole) ? requestedRole : '';
 let activeCase = '';
+let ticketState = {};
+function mountTicket() {
+  const ticket = refundTicket(language, ticketState);
+  ticket.addEventListener('refundchange', event => { ticketState = event.detail; });
+  document.getElementById('sandbox').replaceChildren(ticket);
+}
 const focusSelect = document.getElementById('focus');
 let language = url.searchParams.get('lang') === 'en' ? 'en' : 'ru';
 const requestedCategory = url.searchParams.get('category');
@@ -246,6 +336,7 @@ const localize = entry => entry[language === 'en' ? 1 : 0];
 const translate = key => localize(copy[key]);
 const filters = document.getElementById('filters');
 const caseGrid = document.getElementById('cases');
+const expGrid = document.getElementById('exp-grid');
 const expertiseList = document.getElementById('expertise-list');
 const dialog = document.getElementById('details');
 const detailBody = document.getElementById('detail-body');
@@ -299,30 +390,64 @@ function stackList(stack) {
   return list;
 }
 
+function outLink(href, text, className) {
+  const link = element('a', className, text);
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function demoLink(project, className) {
+  const inPage = project.demo.startsWith('?');
+  const [file, hash] = project.demo.split('#');
+  let href = project.demo;
+  if (inPage && language === 'en') href += '&lang=en';
+  if (file.startsWith('demos/') && language === 'en') href = file + '?lang=en' + (hash ? '#' + hash : '');
+  if (file.startsWith('assets/dashboard/')) href = file + '?lang=' + language + (hash ? '#' + hash : '');
+  if (project.id === 'briefly' && language === 'en') href = file + '?lang=en';
+  const link = outLink(href, translate('tryDemo'), className);
+  if (inPage) {
+    link.removeAttribute('target');
+    link.dataset.case = project.id;
+    link.dataset.focusDemo = '1';
+  }
+  return link;
+}
+
 function caseCard(project) {
   const card = element('article', 'case');
   card.dataset.id = project.id;
   card.dataset.category = project.category;
+  const title = element('h3', '', localize(project.title));
+  title.id = 'title-' + project.id;
+  const poster = element('button', 'poster');
+  poster.type = 'button';
+  poster.dataset.case = project.id;
+  poster.style.background = project.bg;
+  poster.setAttribute('aria-labelledby', title.id);
+  const cover = picture('assets/covers/' + project.id + '-' + language + '.webp');
+  cover.width = 1200;
+  cover.height = 900;
+  poster.append(cover);
+  const actions = element('div', 'case-actions');
+  if (project.demo) actions.append(demoLink(project, 'button button-ink button-small'));
+  const more = element('button', 'text-button', translate('open'));
+  more.type = 'button';
+  more.dataset.case = project.id;
+  more.setAttribute('aria-describedby', title.id);
+  actions.append(more);
+  card.append(poster, title, element('p', 'case-metric', localize(project.metric)), actions);
+  return card;
+}
 
-  const visual = element('div', `case-visual visual-${project.visual}`);
-  visual.append(picture(project.photo, localize(project.alt)));
-  card.append(visual);
-
-  const body = element('div', 'case-body');
-  const title = element('h3');
-  const trigger = element('button', 'case-trigger', localize(project.title));
-  trigger.type = 'button';
-  trigger.dataset.case = project.id;
-  title.append(trigger);
-  body.append(
-    element('p', 'case-kind', localize(categories[project.category])),
-    title,
-    element('p', '', localize(project.description)),
-    element('strong', 'case-metric', localize(project.metric)),
-    stackList(project.stack),
-    element('span', 'read-case', translate('open'))
+function expCard(item) {
+  const card = element('article', 'exp-card');
+  card.append(
+    element('p', 'exp-period', localize(item.period)),
+    element('h3', '', localize(item.role)),
+    element('p', '', localize(item.summary))
   );
-  card.append(body);
   return card;
 }
 
@@ -330,33 +455,23 @@ function setCategory(next) {
   category = next;
   const chosen = role ? roles[role].slice(1) : [];
   const sorted = chosen.length ? chosen.map(id => projects.find(p => p.id === id)) : projects;
-  caseGrid.replaceChildren(...sorted.map(caseCard));
-  let visible = 0;
-  for (const card of caseGrid.children) {
-    card.hidden = next !== 'all' && card.dataset.category !== next;
-    if (!card.hidden) visible += 1;
-  }
+  const visible = sorted.filter(p => next === 'all' || p.category === next);
+  caseGrid.replaceChildren(...visible.map(caseCard));
+  caseGrid.dataset.count = visible.length;
   for (const filter of filters.children) filter.setAttribute('aria-pressed', String(!role && filter.dataset.filter === category));
-  caseGrid.classList.toggle('three', visible === 3);
-  const current = [...caseGrid.children].filter(c => !c.hidden);
-  if (visible === 7) current.slice(-3).forEach(c => c.classList.add('case--compact'));
   focusSelect.value = role;
-  const pdf = 'assets/downloads/' + (role || 'Egor-Galtsev-IT-Portfolio') + '-' + language.toUpperCase() + '.pdf';
-  for (const id of ['hero-pdf', 'portfolio-pdf']) document.getElementById(id).href = pdf;
-  const feature = projects.find(p => p.id === current[0]?.dataset.id) || projects[0];
-  const hero = document.querySelector('.hero-preview');
-  hero.dataset.case = feature.id;
-  hero.setAttribute('aria-label', localize(feature.title));
-  hero.querySelector('img').src = feature.photo;
-  hero.querySelector('img').alt = localize(feature.alt);
-  hero.querySelector('.hero-window span:nth-child(2)').textContent = localize(feature.title).split(' · ')[0];
-  hero.querySelector('.hero-caption').textContent = localize(feature.metric);
-  document.getElementById('filter-status').textContent = `${translate('filterCount')} · ${visible}`;
+  document.getElementById('portfolio-pdf').href = 'assets/downloads/' + (role || 'Egor-Galtsev-IT-Portfolio') + '-' + language.toUpperCase() + '.pdf';
+  const download = document.getElementById('role-pdf');
+  download.href = document.getElementById('portfolio-pdf').href;
+  download.textContent = role ? 'PDF · ' + roles[role][0] + ' ↓' : translate('pdfAction') + ' ↓';
+  document.getElementById('filter-status').textContent = `${translate('filterCount')}: ${visible.length}`;
   updateUrl();
 }
 
 function renderContent() {
   fillLabels();
+  mountTicket();
+  document.querySelector('.stage-link').href = '?case=ticket-agent' + (language === 'en' ? '&lang=en' : '');
   filters.replaceChildren(...Object.entries(categories).map(([id, label]) => {
     const button = element('button', 'filter', localize(label));
     button.type = 'button';
@@ -365,21 +480,31 @@ function renderContent() {
   }));
   focusSelect.replaceChildren(new Option(translate('allRoles'), ''));
   for (const [id, [label]] of Object.entries(roles)) focusSelect.add(new Option(label, id));
+  expGrid.replaceChildren(...experiencePeriods.map(expCard));
+  document.getElementById('results').replaceChildren(...results.map(([value, text]) => {
+    const item = element('li');
+    item.append(element('strong', '', localize(value)), element('p', '', localize(text)));
+    return item;
+  }));
   expertiseList.replaceChildren(...Object.entries(expertise).map(([id, text]) => {
-    const article = element('article', 'expertise-card');
+    const article = element('article');
+    const links = element('div', 'expertise-links');
+    const discuss = element('a', '', translate('discussShort'));
+    discuss.href = '#contact';
     const link = element('a', '', translate('expertiseLink'));
     link.href = '#work';
     link.dataset.showFilter = id;
-    article.append(element('h3', '', localize(categories[id])), element('p', '', localize(text)), link);
+    links.append(discuss, link);
+    article.append(
+      element('h3', '', localize(categories[id])),
+      element('p', '', localize(text)),
+      element('p', 'expertise-meta', localize(expertiseMeta[id])),
+      links
+    );
     return article;
   }));
+  document.dispatchEvent(new Event('languagechange-portfolio'));
   setCategory(category);
-}
-
-function showDetails(label, title, description) {
-  const heading = element('h2', '', title);
-  heading.id = 'detail-title';
-  detailBody.replaceChildren(element('p', 'eyebrow', label), heading, element('p', 'detail-description', description));
 }
 
 function recordedAnswers() {
@@ -389,15 +514,21 @@ function recordedAnswers() {
   const select = element('select');
   select.id = 'dify-question';
   for (const [index, example] of difyExamples.entries()) {
-    const option = element('option', '', example.query);
+    const labelText = language === 'en' && example.queryEn ? `${example.queryEn} (${example.query})` : example.query;
+    const option = element('option', '', labelText);
     option.value = index;
-    option.lang = 'ru';
+    option.lang = language === 'en' ? 'en' : 'ru';
     select.append(option);
   }
   const response = element('pre');
-  response.lang = 'ru';
+  response.lang = language === 'en' ? 'en' : 'ru';
   response.setAttribute('aria-live', 'polite');
-  const showAnswer = () => { response.textContent = difyExamples[Number(select.value)].answer; };
+  const showAnswer = () => {
+    const entry = difyExamples[Number(select.value)];
+    response.textContent = language === 'en' && entry.answerEn
+      ? `${entry.answerEn}\n\nRecorded Russian output:\n${entry.answer}`
+      : entry.answer;
+  };
   select.addEventListener('change', showAnswer);
   showAnswer();
   evidence.append(label, select, response);
@@ -405,95 +536,77 @@ function recordedAnswers() {
 }
 
 function buildGallery(project) {
-  const slides = (project.gallery && project.gallery.length)
-    ? project.gallery
-    : [{ src: project.photo, caption: project.alt }];
-
-  const figure = element('figure', 'detail-figure');
-  const mainImg = element('img', 'detail-image');
-  mainImg.src = slides[0].src;
-  mainImg.alt = localize(slides[0].caption);
-  mainImg.decoding = 'async';
-  const caption = element('figcaption', 'detail-caption', localize(slides[0].caption));
-  figure.append(mainImg, caption);
-  detailBody.append(figure);
-
-  if (slides.length > 1) {
-    const strip = element('div', 'detail-thumbs');
-    strip.setAttribute('role', 'group');
-    strip.setAttribute('aria-label', translate('galleryLabel'));
-    const buttons = [];
-    for (const [idx, slide] of slides.entries()) {
-      const btn = element('button', 'detail-thumb');
-      btn.type = 'button';
-      btn.setAttribute('aria-pressed', String(idx === 0));
-      const thumbImg = element('img');
-      thumbImg.src = slide.src;
-      thumbImg.alt = '';
-      thumbImg.decoding = 'async';
-      btn.append(thumbImg, element('span', '', localize(slide.caption)));
-      btn.addEventListener('click', () => {
-        mainImg.src = slide.src;
-        mainImg.alt = localize(slide.caption);
-        caption.textContent = localize(slide.caption);
-        for (const [bIdx, b] of buttons.entries()) {
-          b.setAttribute('aria-pressed', String(bIdx === idx));
-        }
-      });
-      buttons.push(btn);
-      strip.append(btn);
-    }
-    detailBody.append(strip);
+  const slides = project.gallery.length ? project.gallery : [{ src: project.photo, caption: project.alt }];
+  const gallery = element('div', 'gallery');
+  for (const slide of slides) {
+    const figure = element('figure');
+    figure.append(picture(slide.src, localize(slide.caption)), element('figcaption', '', localize(slide.caption)));
+    gallery.append(figure);
   }
+  return gallery;
 }
 
-function openProject(project) {
+function openProject(project, focusDemo = false) {
   if (!project) return;
-  showDetails(localize(categories[project.category]), localize(project.title), localize(project.description));
   activeCase = project.id;
   updateUrl();
+  dialog.style.setProperty('--case-bg', project.bg);
+  dialog.style.setProperty('--case-fg', project.fg);
+  dialog.style.setProperty('--case-text', project.small || project.fg);
+
+  const head = element('header', 'detail-head');
+  const heading = element('h2', '', localize(project.headline));
+  heading.id = 'detail-title';
+  const actions = element('div', 'actions');
+  if (project.demo && !project.demo.startsWith('?')) actions.append(demoLink(project, 'button button-case'));
+  actions.append(outLink(project.links[0].href, translate('source'), 'button button-case-line'));
+  head.append(element('p', 'detail-name', localize(project.title)), heading, element('p', 'detail-description', localize(project.description)), actions);
+
+  const body = element('div', 'detail-body');
   const proofBox = element('section', 'proof-box');
-  proofBox.append(element('h3', '', localize(project.metric)));
-  const proofLink = element('a', '', translate('proof'));
-  proofLink.href = proofUrl(project);
-  proofLink.target = '_blank';
-  proofLink.rel = 'noopener noreferrer';
-  proofBox.append(proofLink);
-  detailBody.append(proofBox);
-  if (Object.hasOwn(walkthroughs, project.id)) detailBody.append(walkthrough(project.id));
-  if (project.id === 'excel-reconcile') detailBody.append(csvLab(language));
-  if (project.id === 'crm-dashboard') {
-    const demo = element('a', 'button button-dark demo-link', localize(['Открыть демо с задачами', 'Try the task dashboard']));
-    demo.href = 'assets/dashboard/index.html#/tasks';
-    demo.target = '_blank';
-    demo.rel = 'noopener noreferrer';
-    detailBody.append(demo);
+  proofBox.append(element('p', '', localize(project.metric)), outLink(proofUrl(project), translate('proof')));
+  body.append(proofBox);
+  if (project.id === 'ticket-agent') {
+    const example = element('div', 'ticket-case');
+    const preview = refundTicket(language, ticketState);
+    preview.addEventListener('refundchange', event => { ticketState = event.detail; });
+    example.append(preview, element('p', '', translate('pricingNote')));
+    body.append(example);
   }
-  buildGallery(project);
-  if (project.id === 'dify-rag') detailBody.append(recordedAnswers());
+  if (project.id === 'excel-reconcile') body.append(csvLab(language));
+  if (Object.hasOwn(walkthroughs, project.id)) body.append(walkthrough(project.id));
+  body.append(buildGallery(project));
+  if (project.id === 'dify-rag') body.append(recordedAnswers());
+
   const notes = element('section', 'case-notes');
   project.notes.forEach((note, index) => {
-    notes.append(element('h3', '', translate(index ? 'limits' : 'evidence')), element('p', '', localize(note)));
+    const part = element('div');
+    part.append(element('h3', '', translate(index ? 'limits' : 'evidence')), element('p', '', localize(note)));
+    notes.append(part);
   });
-  detailBody.append(notes, stackList(project.stack));
-
-  const links = element('div', 'actions detail-actions');
-  for (const item of project.links) {
-    const link = element('a', 'button button-light', localize(item.label));
-    link.href = item.href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    links.append(link);
+  body.append(notes, stackList(project.stack));
+  if (project.links.length > 1) {
+    const more = element('p', 'detail-links');
+    for (const item of project.links.slice(1)) more.append(outLink(item.href, localize(item.label)));
+    body.append(more);
   }
-  detailBody.append(links);
+  const discuss = element('a', 'button button-blue', translate('discussSimilar'));
+  discuss.href = '#contact';
+  discuss.addEventListener('click', () => dialog.close());
+  body.append(discuss);
+  detailBody.replaceChildren(head, body);
   dialog.showModal();
   dialog.scrollTop = 0;
+  if (focusDemo) {
+    const sandbox = body.querySelector('.ticket-case, .csv-lab');
+    if (sandbox) sandbox.scrollIntoView({ block: 'start' });
+  }
 }
 
 document.addEventListener('click', event => {
   const control = event.target.closest('[data-language], [data-filter], [data-show-filter], [data-case]');
-  if (!control) return;
-  const { language: nextLanguage, filter, showFilter, case: caseId } = control.dataset;
+  if (!control || (control.matches("a") && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0))) return;
+  const { language: nextLanguage, filter, showFilter, case: caseId, focusDemo } = control.dataset;
   if (nextLanguage && nextLanguage !== language) {
     language = nextLanguage;
     renderContent();
@@ -502,7 +615,8 @@ document.addEventListener('click', event => {
     role = '';
     setCategory(filter || showFilter);
   }
-  if (caseId) openProject(projects.find(project => project.id === caseId));
+  if (caseId) event.preventDefault();
+  if (caseId) openProject(projects.find(project => project.id === caseId), focusDemo === '1');
 });
 
 focusSelect.addEventListener('change', () => {
@@ -510,6 +624,7 @@ focusSelect.addEventListener('change', () => {
   setCategory('all');
 });
 dialog.addEventListener('close', () => {
+  if (activeCase === 'ticket-agent') mountTicket();
   activeCase = '';
   updateUrl();
   detailBody.replaceChildren();
