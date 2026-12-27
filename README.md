@@ -37,7 +37,7 @@ I'm a full-stack developer. I build AI agents, Telegram bots, CRM integrations a
 </td>
 <td width="33%" valign="top">
 <a href="https://galtsevegor.github.io/galtsevEgor/?case=eventflow&lang=en"><img src="docs/assets/covers/eventflow-en.webp" alt="EventFlow" width="100%"></a>
-<p><b>EventFlow</b><br>Tickets with a seat map. 100 simultaneous requests for one seat give one booking.</p>
+<p><b>EventFlow</b><br>Tickets with an interactive 3D concert hall, walkable rooftop vinyl terrace, and seat map. 100 simultaneous requests for one seat give one booking.</p>
 <p><a href="https://github.com/galtsevEgor/EventFlow">Code</a></p>
 </td>
 </tr>

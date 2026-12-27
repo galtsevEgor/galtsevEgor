@@ -452,12 +452,33 @@ const projects = [
       "RabbitMQ",
       "Docker"
     ],
-    "photo": "assets/cases/eventflow-seatmap.webp",
+    "photo": "assets/cases/eventflow-symphony.png",
     "alt": [
-      "EventFlow: схема зала и выбор мест с бронью на 10 минут",
-      "EventFlow: interactive hall seat map with 10-minute hold"
+      "EventFlow: витрина «Электронная симфония», 3D-зал на 50 мест и интерактивный выбор кресел",
+      "EventFlow: Electronic Symphony storefront, 50-seat 3D hall and interactive seat selection"
     ],
     "gallery": [
+      {
+        "src": "assets/cases/eventflow-symphony.png",
+        "caption": [
+          "Главная витрина EventFlow с 3D-афишей «Электронной симфонии», аудиопревью и поиском",
+          "EventFlow storefront with the 3D Electronic Symphony showcase, audio preview and search"
+        ]
+      },
+      {
+        "src": "assets/cases/eventflow-hall.png",
+        "caption": [
+          "3D-зал «Электронной симфонии»: ракурс с выбранного кресла, сравнение мест и три световые сцены концерта",
+          "3D concert hall: seat-level view, side-by-side seat comparison and three lighting presets"
+        ]
+      },
+      {
+        "src": "assets/cases/eventflow-vinyl.png",
+        "caption": [
+          "«Винил на крыше»: 3D-прогулка по террасе на 50 мест со шкалой времени от заката до рассвета и стереозвуком",
+          "Rooftop Vinyl: walkable 50-seat 3D terrace with sunset-to-sunrise lighting and spatial stereo sound"
+        ]
+      },
       {
         "src": "assets/cases/eventflow-seatmap.webp",
         "caption": [
