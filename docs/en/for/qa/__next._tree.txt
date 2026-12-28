@@ -1,0 +1,8 @@
+:HL["/galtsevEgor/_next/static/chunks/2wzq7qtbvtl81.css","style"]
+:HC["/",""]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":{"n":"role","t":"d","k":"qa","s":[]},"h":131168,"c":"$Q5"}]]
+3:[["children",{"s":"for","h":262240,"c":"$Q4"}]]
+2:[["children",{"s":"en","h":262240,"c":"$Q3"}]]
+1:[["children",{"s":"(en)","h":262256,"c":"$Q2"}]]
+0:{"b":"ZBgDCFtICnBsHGmPS7X8Y","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

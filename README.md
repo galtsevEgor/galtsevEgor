@@ -1,4 +1,4 @@
-<a href="https://galtsevegor.github.io/galtsevEgor/?lang=en"><img src="docs/assets/og.png" alt="Egor Galtsev — Bots, CRM and AI for businesses" width="100%"></a>
+<a href="https://galtsevegor.github.io/galtsevEgor/?lang=en"><img src="docs/assets/og.png" alt="Egor Galtsev. Bots, CRM and AI for businesses" width="100%"></a>
 
 I'm a full-stack developer. I build AI agents, Telegram bots, CRM integrations and web apps in TypeScript and Python. And I test what happens when things go wrong.
 

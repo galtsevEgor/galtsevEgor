@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KERN 65</title>
+</head>
+<body><div id="app"></div>
+<script>
+const dir = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ru';
+const css = document.createElement('link');
+css.rel = 'stylesheet';
+css.href = dir + '/main.css';
+const js = document.createElement('script');
+js.src = dir + '/main.js';
+document.head.append(css, js);
+</script>
+</body>
+</html>

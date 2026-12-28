@@ -9,7 +9,13 @@
 })(globalThis, function () {
   'use strict';
 
-  const DAYS = Object.freeze(['2026-12-28', '2026-12-29', '2026-12-30']);
+  // Today and the next two days in the visitor's calendar.
+  const DAYS = Object.freeze([0, 1, 2].map(offset => {
+    const date = new Date();
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() + offset);
+    return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  }));
   const TIMES = Object.freeze(['10:00', '12:00', '14:00', '16:00']);
   const SERVICES = Object.freeze(['diagnosis', 'maintenance', 'setup']);
   const CLIENTS = Object.freeze(['anna', 'mark']);

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventFlow</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app"></div>
+<script>
+const script = document.createElement('script');
+script.src = new URLSearchParams(location.search).get('lang') === 'en' ? 'app.en.js' : 'app.js';
+document.body.append(script);
+</script>
+</body>
+</html>

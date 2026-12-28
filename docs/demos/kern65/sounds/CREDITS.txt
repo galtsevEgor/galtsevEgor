@@ -1,0 +1,12 @@
+Keyboard sounds from Mechvibes (https://mechvibes.com)
+Copyright (c) Hai Nguyen, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Source and original license: https://github.com/hainguyents13/mechvibes/tree/main/soundpacks
+
+linear.wav — cherrymx-black-pbt
+tactile.wav — cherrymx-brown-pbt
+silent.wav — topre-purple-hybrid-pbt
+Source folders: https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/
+Changes: selection, trimming and separation of original key-down and key-up recordings,
+high/low-pass filtering, EQ, gain, fades, mono resampling, and concatenation into 32 kHz PCM sprites.
+The quiet profile is attenuated. The recordings illustrate timbre and do not represent a measured
+acoustic property of an assembled KERN 65. No endorsement by the original author is implied.

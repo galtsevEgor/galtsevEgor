@@ -265,3 +265,7 @@ h2 { font-size: 2.25rem; }
 .reconcile p { margin: 6px 0 0; font-size: 1rem; }
 .reconcile button { border: 2px solid var(--ink); border-radius: 10px; padding: 10px 16px; color: var(--ink); background: var(--white); font-weight: 700; }
 .reconcile button:not(:disabled):hover { background: var(--yellow); }
+
+/* Inside the portfolio page */
+.embedded .masthead, .embedded h1 { display: none; }
+.embedded .model-note { padding-top: 16px; }
