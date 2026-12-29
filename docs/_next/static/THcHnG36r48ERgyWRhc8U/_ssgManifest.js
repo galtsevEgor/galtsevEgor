@@ -1,1 +1,0 @@
-self.__SSG_MANIFEST=new Set(["\u002Fen\u002Ffor\u002F[role]","\u002Fen\u002Fprojects\u002F[id]","\u002Ffor\u002F[role]","\u002Fprojects\u002F[id]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
