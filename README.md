@@ -21,7 +21,7 @@ I'm a full-stack developer. I build websites, AI agents, Telegram bots and CRM i
 <td width="33%" valign="top">
 <a href="https://galtsevegor.github.io/galtsevEgor/en/projects/kern65/"><img src="docs/assets/og/kern65-en.jpg" alt="Build a keyboard. Hear every key." width="100%"></a>
 <p><b>KERN 65</b><br>Shoppers build a keyboard on a 3D model, hear how the keys sound and see the price at once. Sending an order twice does not create a second one.</p>
-<p><a href="https://galtsevegor.github.io/galtsevEgor/en/projects/kern65/">Open the project</a></p>
+<p><a href="https://galtsevegor.github.io/galtsevEgor/en/projects/kern65/">Open the project</a> &nbsp; <a href="https://github.com/galtsevEgor/kern65">Code</a></p>
 </td>
 </tr>
 <tr>
@@ -38,7 +38,7 @@ I'm a full-stack developer. I build websites, AI agents, Telegram bots and CRM i
 <td width="33%" valign="top">
 <a href="https://galtsevegor.github.io/galtsevEgor/en/projects/gtm-revops/"><img src="docs/assets/og/gtm-revops-en.jpg" alt="10,000 rows in. 2,791 good leads out." width="100%"></a>
 <p><b>Lead scoring</b><br>The script removes duplicates and personal addresses, scores every contact and assigns leads to sales reps. Move the threshold on the chart to see how many contacts and companies remain. 1,000 events sent again, no duplicates.</p>
-<p><a href="https://galtsevegor.github.io/galtsevEgor/en/projects/gtm-revops/">Open the project</a></p>
+<p><a href="https://galtsevegor.github.io/galtsevEgor/en/projects/gtm-revops/">Open the project</a> &nbsp; <a href="https://github.com/galtsevEgor/gtm-revops-demo">Code</a></p>
 </td>
 </tr>
 <tr>
@@ -80,10 +80,11 @@ All data in these projects is invented. Eleven projects, each of them runs in yo
 - A saved deal with a lost alert is recovered after a restart: [recovery test](https://github.com/galtsevEgor/crm-n8n-demo/blob/main/test-reliability.mjs#L238-L275), and [n8n in Docker](https://github.com/galtsevEgor/crm-n8n-demo/blob/main/.github/workflows/ci.yml#L32-L83) with simulated CRM and Telegram
 - Nobody can change someone else's booking: [access tests](https://github.com/galtsevEgor/telegram-booking-miniapp-demo/blob/main/test/telegram-boundary.test.mjs)
 - 45,000 rows added, 5,000 rejected, 0 on replay, on synthetic data: [benchmark](https://github.com/galtsevEgor/excel-crm-reconcile-demo/blob/main/benchmark.py)
+- A keyboard order sent twice is stored once, and the server checks the total: [order tests](https://github.com/galtsevEgor/kern65/blob/main/tests/orders.test.mjs)
 - 40 conversations the agent had not seen before: [held-out set](https://github.com/galtsevEgor/ticket-support-agent/blob/main/evals/holdout.jsonl)
 
 ## Client work
 
 For clients I have built a requests module for a B2B product, connected web forms and Telegram to CRM systems, and worked on search filters and URL migrations for online stores. That code stays private.
 
-Portfolio as PDF: [English](https://galtsevegor.github.io/galtsevEgor/assets/downloads/Egor-Galtsev-IT-Portfolio-EN.pdf), [Russian](https://galtsevegor.github.io/galtsevEgor/assets/downloads/Egor-Galtsev-IT-Portfolio-RU.pdf). I work remotely and speak Russian and English (B2).
+Resume: [English](https://galtsevegor.github.io/galtsevEgor/assets/cv/Egor-Galtsev-Full-Stack-EN.pdf), [Russian](https://galtsevegor.github.io/galtsevEgor/assets/cv/Egor-Galtsev-Full-Stack-RU.pdf). Portfolio as PDF: [English](https://galtsevegor.github.io/galtsevEgor/assets/downloads/Egor-Galtsev-IT-Portfolio-EN.pdf), [Russian](https://galtsevegor.github.io/galtsevEgor/assets/downloads/Egor-Galtsev-IT-Portfolio-RU.pdf). I work remotely and speak Russian and English (B2).
